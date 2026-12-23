@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { COUNTRY_CODES, PASS_PRICE, RAZORPAY_URL, SAFETY_PILLARS } from '../data/viraamData';
 
-export default function NeonBandAndReserve() {
+export default function NeonBandAndReserve({ quizResult }) {
   const [fullName, setFullName] = useState('');
   const [countryCode, setCountryCode] = useState('+91');
   const [whatsapp, setWhatsapp] = useState('');
@@ -80,6 +80,13 @@ export default function NeonBandAndReserve() {
         </div>
 
         <div className="reserve-card" id="reserve" data-rise="">
+          {quizResult && (
+            <div className="reserve-quiz-pill mono">
+              <span>✦ {quizResult.match}</span>
+              <span>·</span>
+              <span>{quizResult.badge}</span>
+            </div>
+          )}
           <p className="reserve-card__kicker mono">WOMEN ONLY · SEATS CONFIRMED ON PAYMENT</p>
           <h3 className="reserve-card__title">Reserve your seat</h3>
           <p className="reserve-card__sub">

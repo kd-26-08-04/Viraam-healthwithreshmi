@@ -1,9 +1,10 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import IslandNav from './components/IslandNav';
 import HeroSection from './components/HeroSection';
 import FeelAndGather from './components/FeelAndGather';
 import JourneyStack from './components/JourneyStack';
 import SlotAndFacilitator from './components/SlotAndFacilitator';
+import PauseQuiz from './components/PauseQuiz';
 import NeonBandAndReserve from './components/NeonBandAndReserve';
 import FaqAndFooter from './components/FaqAndFooter';
 import { useOddtablesMotion } from './hooks/useOddtablesMotion';
@@ -11,6 +12,7 @@ import { useOddtablesMotion } from './hooks/useOddtablesMotion';
 export default function App() {
   const rootRef = useRef(null);
   const lenisRef = useRef(null);
+  const [quizResult, setQuizResult] = useState(null);
 
   useOddtablesMotion(rootRef, lenisRef);
 
@@ -34,11 +36,18 @@ export default function App() {
       <IslandNav onNavigate={handleNavigate} />
 
       <main id="main">
-        <HeroSection onReserveClick={() => handleNavigate('#reserve')} />
+        <HeroSection
+          onReserveClick={() => handleNavigate('#reserve')}
+          onQuizClick={() => handleNavigate('#quiz')}
+        />
         <FeelAndGather />
         <JourneyStack />
         <SlotAndFacilitator />
-        <NeonBandAndReserve />
+        <PauseQuiz
+          onComplete={setQuizResult}
+          onProceedToPay={() => handleNavigate('#reserve')}
+        />
+        <NeonBandAndReserve quizResult={quizResult} />
         <FaqAndFooter onNavigate={handleNavigate} />
       </main>
 

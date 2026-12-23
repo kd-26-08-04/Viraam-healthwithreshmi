@@ -18,10 +18,80 @@ export const NAV_LINKS = [
   { label: 'Breathe 4–6', href: '#gather' },
   { label: 'Inside the Room', href: '#week' },
   { label: 'Your Facilitator', href: '#facilitator' },
+  { label: '30-Sec Pause Quiz', href: '#quiz' },
   { label: 'Sanctuary Care', href: '#safety' },
   { label: 'Reserve Your Seat', href: '#reserve' },
   { label: 'Essential Details', href: '#faq' },
 ];
+
+export const PAUSE_QUIZ = [
+  {
+    id: 'q1',
+    question:
+      'Do you wake up already feeling behind — putting everyone else’s needs before your own?',
+    yesLabel: 'Yes, almost every day',
+    noLabel: 'No, not really',
+  },
+  {
+    id: 'q2',
+    question:
+      'Do your shoulders tighten or does your breath turn shallow during busy days without you noticing?',
+    yesLabel: 'Yes, that happens often',
+    noLabel: 'No, I stay relaxed',
+  },
+  {
+    id: 'q3',
+    question:
+      'Are there quiet burdens, roles, or exhaustion from 2026 you are ready to lay down before 2027?',
+    yesLabel: 'Yes, I am ready to release',
+    noLabel: 'No, I feel complete',
+  },
+  {
+    id: 'q4',
+    question:
+      'Would 2.5 phone-free hours — cozy blankets, sound headphones & guided breath — feel like pure relief?',
+    yesLabel: 'Yes, I need that space',
+    noLabel: 'No, I’m unsure',
+  },
+  {
+    id: 'q5',
+    question:
+      'Do you want to step into 2027 feeling calmer, clearer, and held inside a safe women-only circle?',
+    yesLabel: 'Yes, count me in',
+    noLabel: 'No, maybe later',
+  },
+];
+
+export function getQuizOutcome(yesCount) {
+  if (yesCount >= 4) {
+    return {
+      match: '98% Match',
+      badge: 'Deep Reset Recommended',
+      headline: 'Your nervous system has earned this exhale.',
+      summary:
+        'You have carried 2026 on autopilot for long enough. VIRAAM on Sun, 3rd Jan was designed for this exact moment — 2.5 phone-free hours where nothing is asked of you and everything is held for you.',
+      cta: 'Claim my mat & pay ₹2,999',
+    };
+  }
+  if (yesCount >= 2) {
+    return {
+      match: '89% Match',
+      badge: 'Ideal Year-End Reset',
+      headline: 'A clean, grounded threshold into 2027.',
+      summary:
+        'Even when life feels manageable, conscious connected breathwork through sound clears hidden tension before the new year begins. Step in for one unhurried evening in Nagpur.',
+      cta: 'Lock my inaugural seat · ₹2,999',
+    };
+  }
+  return {
+    match: 'Circle Ready',
+    badge: 'Mindful Preventive Sanctuary',
+    headline: 'Keep your calm before 2027 speeds up.',
+    summary:
+      'The best time to regulate your nervous system is before burnout arrives. Join Reshmi Verma and an intimate circle of women in Nagpur for sound, breath, and stillness.',
+    cta: 'Reserve my seat · ₹2,999',
+  };
+}
 
 export const PROMPT_OPTIONS = [
   {
