@@ -26,7 +26,7 @@ export const NAV_LINKS = [
   { label: 'Breathe 4–6', href: '#gather' },
   { label: 'Inside the Room', href: '#week' },
   { label: 'Your Facilitator', href: '#facilitator' },
-  { label: '30-Sec Pause Quiz', href: '#quiz' },
+  { label: 'Take the Quiz', href: '#quiz' },
   { label: 'Sanctuary Care', href: '#safety' },
   { label: 'Reserve Your Seat', href: '#reserve' },
   { label: 'Essential Details', href: '#faq' },
@@ -217,6 +217,6 @@ export const FAQS = [
   {
     id: 'qa6',
     q: 'How many seats are in the circle, and can I book for a friend?',
-    a: 'The circle is intentionally kept intimate with limited seats so Reshmi can hold the room personally. Each guest books 1 seat individually so we can verify every attendee and send venue instructions directly on her WhatsApp and email.',
+    a: 'The circle is intentionally kept intimate with limited seats so Reshmi can hold the room personally. Each guest books 1 seat individually so we can verify every attendee and send venue instructions directly on her WhatsApp.',
   },
 ];

@@ -97,31 +97,31 @@ export default function HeroSection({ onReserveClick, onQuizClick }) {
             <div className="hero__cta-col">
               <div className="hero__cta-actions">
                 <a
-                  className="btn btn--ink btn--lg"
-                  href="#reserve"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onReserveClick();
-                  }}
-                >
-                  <span>Reserve my seat</span>
-                  <span className="btn__orb" aria-hidden="true">
-                    →
-                  </span>
-                </a>
-                <a
-                  className="hero__quiz-link mono"
+                  className="btn btn--ink btn--lg btn--quiz-anim"
                   href="#quiz"
                   onClick={(e) => {
                     e.preventDefault();
                     onQuizClick && onQuizClick();
                   }}
                 >
-                  Take 30s Pause Check →
+                  <span>Take the quiz</span>
+                  <span className="btn__orb" aria-hidden="true">
+                    →
+                  </span>
+                </a>
+                <a
+                  className="hero__quiz-link mono"
+                  href="#reserve"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onReserveClick();
+                  }}
+                >
+                  Reserve seat →
                 </a>
               </div>
               <p className="hero__cta-note">
-                Confirmed on payment · Facilitated by Reshmi Verma
+                5 quick Yes/No questions · Facilitated by Reshmi Verma
               </p>
             </div>
           </div>

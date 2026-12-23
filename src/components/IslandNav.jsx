@@ -143,13 +143,13 @@ export default function IslandNav({ onNavigate }) {
         </nav>
       )}
 
-      <aside className="qbar" aria-label="Reserve your seat" data-qbar="">
+      <aside className="qbar" aria-label="Take the quiz" data-qbar="">
         <a
           className="qbar__cta"
-          href="#reserve"
-          onClick={(e) => handleLinkClick(e, '#reserve')}
+          href="#quiz"
+          onClick={(e) => handleLinkClick(e, '#quiz')}
         >
-          <span>Reserve my seat</span>
+          <span>Take the quiz</span>
           <span className="qbar__orb" aria-hidden="true">
             →
           </span>

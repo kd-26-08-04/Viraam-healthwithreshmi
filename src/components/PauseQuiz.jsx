@@ -40,28 +40,30 @@ export default function PauseQuiz({ onComplete, onProceedToPay }) {
 
   return (
     <section className="quiz-sec" id="quiz" aria-labelledby="quiz-title">
-      <div className="quiz-sec__grid">
-        <div className="quiz-sec__intro">
-          <p className="quiz-sec__kicker mono" data-rise="">
-            30-SECOND SELF CHECK · YES OR NO
-          </p>
-          <h2 className="quiz-sec__title" id="quiz-title" data-rise="">
-            Is VIRAAM what you need right now?
-          </h2>
-          <p className="quiz-sec__sub" data-rise="">
-            Five quick Yes/No questions — no email gate, no stored data. Just an honest pause to
-            see if this women-only evening is meant for you.
-          </p>
-          <div className="quiz-sec__stats mono" data-rise="">
-            <span>5 QUESTIONS</span>
-            <span>·</span>
-            <span>20 SECONDS</span>
-            <span>·</span>
-            <span>LIMITED NAGPUR SEATS</span>
+      <div className="quiz-showcase" data-rise="">
+        <div className="quiz-sec__grid">
+          <div className="quiz-sec__intro">
+            <span className="quiz-live-pill mono">
+              <span className="hero__badge-dot" aria-hidden="true" />
+              QUICK QUIZ · 5 YES OR NO QUESTIONS
+            </span>
+            <h2 className="quiz-sec__title" id="quiz-title">
+              Take the quiz. See if VIRAAM is for you.
+            </h2>
+            <p className="quiz-sec__sub">
+              Just 5 simple Yes/No questions — no sign-up required. Find out in seconds how this
+              women-only breathwork evening fits what you need right now.
+            </p>
+            <div className="quiz-sec__stats mono">
+              <span>5 QUESTIONS</span>
+              <span>·</span>
+              <span>YES / NO</span>
+              <span>·</span>
+              <span>INSTANT RESULT</span>
+            </div>
           </div>
-        </div>
 
-        <div className="quiz-card" data-rise="">
+          <div className="quiz-card">
           <div className="quiz-card__bar" aria-hidden="true">
             <div className="quiz-card__fill" style={{ width: `${progressPct}%` }} />
           </div>
@@ -143,11 +145,12 @@ export default function PauseQuiz({ onComplete, onProceedToPay }) {
                   </span>
                 </button>
                 <button type="button" className="quiz-retake mono" onClick={handleRetake}>
-                  Retake check
+                  Retake quiz
                 </button>
               </div>
             </div>
           )}
+          </div>
         </div>
       </div>
     </section>
