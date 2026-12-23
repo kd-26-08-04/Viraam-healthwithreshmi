@@ -153,7 +153,7 @@ export default function AdminPage() {
                 <line x1="8" y1="2" x2="8" y2="10" stroke="#FF1486" strokeWidth="1.6" strokeLinecap="round" />
               </svg>
             </span>
-            <span className="adm__wordmark">VIRAAM</span>
+            <span className="adm__wordmark">VIRAAM<sup style={{ fontSize: '0.52em', color: '#DB0A6F', marginLeft: 1 }}>™</sup></span>
             <span className="adm__badge mono">ADMIN · LIVE LEADS</span>
           </div>
           <h1 className="adm__title">Checkout &amp; Razorpay Visitors</h1>

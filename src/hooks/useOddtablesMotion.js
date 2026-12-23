@@ -380,9 +380,56 @@ export function useOddtablesMotion(rootRef, lenisRef) {
         });
       });
 
-      // Footer orbital gentle loop
+      // Footer orbital gather-in entrance + gentle loop + hand-drawn underline
+      const footEl = root.querySelector('#footer');
       const footArt = root.querySelector('[data-foot-orbit]');
-      if (footArt) {
+      const footDots = gsap.utils.toArray('[data-foot-dot]');
+      const footRing = root.querySelector('[data-foot-ring]');
+      const footDraws = gsap.utils.toArray('.draw--foot path');
+
+      footDraws.forEach((p) => {
+        const len = p.getTotalLength ? p.getTotalLength() : 400;
+        gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
+      });
+
+      if (footEl && footArt) {
+        const dotStarts = [
+          { x: 0, y: -38, scale: 0.4 },
+          { x: 34, y: -20, scale: 0.4 },
+          { x: 34, y: 20, scale: 0.4 },
+          { x: 0, y: 38, scale: 0.4 },
+          { x: -34, y: 20, scale: 0.4 },
+          { x: -34, y: -20, scale: 0.4 },
+        ];
+        footDots.forEach((d, i) => {
+          const s = dotStarts[i % dotStarts.length];
+          gsap.set(d, { x: s.x, y: s.y, scale: s.scale, opacity: 0, transformOrigin: 'center center' });
+        });
+        if (footRing) {
+          gsap.set(footRing, { scale: 0.65, opacity: 0.2, transformOrigin: 'center center' });
+        }
+
+        const footTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: footEl,
+            start: 'top 84%',
+            once: true,
+          },
+        });
+
+        footTl
+          .to(footRing, { scale: 1, opacity: 1, duration: 0.7, ease: 'back.out(1.6)' }, 0)
+          .to(
+            footDots,
+            { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.75, stagger: 0.06, ease: 'back.out(1.5)' },
+            0.12
+          )
+          .to(
+            footDraws,
+            { strokeDashoffset: 0, duration: 0.85, stagger: 0.14, ease: 'power2.inOut' },
+            0.35
+          );
+
         gsap.to(footArt, {
           rotation: 360,
           duration: 42,

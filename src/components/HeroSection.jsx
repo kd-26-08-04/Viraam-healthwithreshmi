@@ -8,7 +8,7 @@ export default function HeroSection({ onReserveClick, onQuizClick }) {
             <span className="loader__ring" />
             <span className="loader__ring loader__ring--inner" />
           </div>
-          <span className="loader__label">VIRAAM · विराम</span>
+          <span className="loader__label">VIRAAM™ · विराम</span>
         </div>
       </div>
 

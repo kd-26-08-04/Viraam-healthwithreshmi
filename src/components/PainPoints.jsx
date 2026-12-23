@@ -7,7 +7,7 @@ export default function PainPoints() {
   return (
     <>
       <section className="feel" id="pain" aria-label="Why you need a pause" data-feel="">
-        <p className="feel__kicker mono">VIRAAM · विराम</p>
+        <p className="feel__kicker mono">VIRAAM™ · विराम</p>
         <p className="feel__text" data-scrub-words="">
           {FEEL_LINE_1.split(' ').map((word, idx) => (
             <span key={`l1-${idx}`}>

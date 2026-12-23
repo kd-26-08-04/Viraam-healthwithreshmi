@@ -28,7 +28,7 @@ export default function FacilitatorSection() {
             gut health coach, into every session. Through those years, she’s seen what living on
             autopilot does to the body: rushing, reacting, holding the breath without noticing. To
             her, a pause isn’t a luxury. It’s where the body resets, the mind clears and you come
-            back to yourself. VIRAAM is the space she holds for exactly that.
+            back to yourself. VIRAAM™ is the space she holds for exactly that.
           </p>
           <div className="facilitator__creds" data-rise="">
             {RESHMI_CREDENTIALS.map((cred, idx) => (

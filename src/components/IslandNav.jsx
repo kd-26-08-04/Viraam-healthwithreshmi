@@ -31,7 +31,9 @@ export default function IslandNav({ onNavigate }) {
               <line x1="8" y1="2" x2="8" y2="10" stroke="#FF1486" strokeWidth="1.6" strokeLinecap="round" />
             </svg>
           </span>
-          <span className="island__wordmark">VIRAAM</span>
+          <span className="island__wordmark">
+            VIRAAM<sup className="tm">™</sup>
+          </span>
           <span className="island__hindi">विराम</span>
         </a>
 
