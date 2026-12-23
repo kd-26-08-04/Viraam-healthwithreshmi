@@ -113,9 +113,6 @@ export default function FaqAndFooter({ onNavigate }) {
                 </svg>
               </span>
             </p>
-            <p className="foot__subline" data-rise="">
-              2027 will ask a lot of you. Begin it with something for yourself.
-            </p>
           </div>
         </div>
 
