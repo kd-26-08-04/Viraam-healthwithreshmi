@@ -3,6 +3,7 @@ import IslandNav from './components/IslandNav';
 import HeroSection from './components/HeroSection';
 import PainPoints from './components/PainPoints';
 import PauseQuiz from './components/PauseQuiz';
+import GatherSection from './components/GatherSection';
 import JourneyStack from './components/JourneyStack';
 import FacilitatorSection from './components/FacilitatorSection';
 import NeonBandAndReserve from './components/NeonBandAndReserve';
@@ -62,6 +63,7 @@ export default function App() {
           onComplete={setQuizResult}
           onProceedToPay={() => handleNavigate('#reserve')}
         />
+        <GatherSection />
         <JourneyStack />
         <FacilitatorSection />
         <NeonBandAndReserve quizResult={quizResult} />

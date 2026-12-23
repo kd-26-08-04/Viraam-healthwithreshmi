@@ -23,6 +23,7 @@ export const EDITION_OPTIONS = [
 export const NAV_LINKS = [
   { label: 'Why You Need This', href: '#pain' },
   { label: 'Take the Quiz', href: '#quiz' },
+  { label: 'The Circle', href: '#gather' },
   { label: 'The Experience', href: '#week' },
   { label: 'Reshmi Verma', href: '#facilitator' },
   { label: 'Reserve Seat', href: '#reserve' },

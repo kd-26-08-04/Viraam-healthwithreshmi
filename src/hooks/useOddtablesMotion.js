@@ -149,25 +149,34 @@ export function useOddtablesMotion(rootRef, lenisRef) {
       const gatherPin = root.querySelector('.gather__pin');
       const gatherNodes = gsap.utils.toArray('[data-gather-node]');
       const gatherRing = root.querySelector('[data-gather-ring]');
+      const gatherBurst = root.querySelector('[data-gather-burst]');
       const gatherCaps = gsap.utils.toArray('[data-cap]');
 
       if (gatherPin && gatherNodes.length) {
         const scatteredOffsets = [
-          { x: -240, y: -190, scale: 0.65 },
-          { x: 250, y: -170, scale: 0.7 },
-          { x: -270, y: 120, scale: 0.6 },
-          { x: 260, y: 140, scale: 0.75 },
-          { x: -120, y: 240, scale: 0.65 },
-          { x: 140, y: -240, scale: 0.6 },
-          { x: 0, y: -210, scale: 0.7 },
+          { x: 0, y: -220, scale: 0.65 },
+          { x: 210, y: -180, scale: 0.7 },
+          { x: 260, y: -40, scale: 0.6 },
+          { x: 220, y: 120, scale: 0.75 },
+          { x: 140, y: 220, scale: 0.65 },
+          { x: 40, y: 240, scale: 0.6 },
+          { x: -110, y: 210, scale: 0.7 },
+          { x: -220, y: 140, scale: 0.65 },
+          { x: -260, y: 20, scale: 0.6 },
+          { x: -240, y: -110, scale: 0.75 },
+          { x: -180, y: -200, scale: 0.65 },
+          { x: -70, y: -230, scale: 0.7 },
         ];
 
         gatherNodes.forEach((node, i) => {
           const off = scatteredOffsets[i % scatteredOffsets.length];
-          gsap.set(node, { x: off.x, y: off.y, scale: off.scale, opacity: 0.35 });
+          gsap.set(node, { x: off.x, y: off.y, scale: off.scale, opacity: 0.3 });
         });
         if (gatherRing) {
           gsap.set(gatherRing, { scale: 0.5, opacity: 0.25, transformOrigin: 'center center' });
+        }
+        if (gatherBurst) {
+          gsap.set(gatherBurst, { scale: 0.4, opacity: 0, transformOrigin: 'center center' });
         }
         if (gatherCaps.length) {
           gsap.set(gatherCaps[0], { opacity: 1, y: 0 });
@@ -187,7 +196,7 @@ export function useOddtablesMotion(rootRef, lenisRef) {
         gatherTl
           .to(
             gatherNodes,
-            { x: 0, y: 0, scale: 1, opacity: 1, stagger: 0.04, duration: 0.8, ease: 'power2.out' },
+            { x: 0, y: 0, scale: 1, opacity: 1, stagger: 0.03, duration: 0.8, ease: 'power2.out' },
             0
           )
           .to(
@@ -195,6 +204,14 @@ export function useOddtablesMotion(rootRef, lenisRef) {
             { scale: 1, opacity: 1, duration: 0.8, ease: 'power2.out' },
             0.1
           );
+
+        if (gatherBurst) {
+          gatherTl.to(
+            gatherBurst,
+            { scale: 1, opacity: 1, duration: 0.25, ease: 'back.out(1.7)' },
+            0.72
+          );
+        }
 
         if (gatherCaps.length >= 3) {
           gatherTl
