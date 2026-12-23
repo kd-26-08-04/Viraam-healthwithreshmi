@@ -130,10 +130,10 @@ export default function HeroSection({ onReserveClick, onQuizClick }) {
         <div className="hero__stage" data-hero-stage="">
           <figure className="hero__media" data-hero-media="">
             <img
-              src="/images/hero-breathwork.jpg"
-              alt="Two women resting peacefully side by side on mats under cozy blankets with black silk eye masks and glowing headphones"
-              width="864"
-              height="1152"
+              src="/images/story-rest.jpg"
+              alt="Woman resting peacefully on a breathwork mat under a cozy blanket wearing a black silk eye mask and glowing headphones"
+              width="1199"
+              height="801"
             />
             <figcaption className="hero__media-tag">
               <div className="hero__media-price">₹2,999</div>

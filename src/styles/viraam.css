@@ -826,9 +826,9 @@ footer {
 
 /* Pinned expanding Hero media stage */
 .hero__stage {
-  margin-top: clamp(32px, 5vh, 56px);
-  height: 92vh;
-  min-height: 540px;
+  margin: clamp(32px, 5vh, 52px) auto 0;
+  max-width: 1220px;
+  height: clamp(440px, 68vh, 660px);
   display: grid;
   place-items: center;
   overflow: hidden;
@@ -839,7 +839,7 @@ footer {
   width: 100%;
   height: 100%;
   margin: 0;
-  clip-path: inset(0% 5vw round 28px);
+  clip-path: inset(0% 4vw round 28px);
   overflow: hidden;
   background: var(--paper);
 }
@@ -848,8 +848,8 @@ footer {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 32%;
-  transform: scale(1.06);
+  object-position: center 42%;
+  transform: scale(1);
 }
 
 .hero__media-tag {

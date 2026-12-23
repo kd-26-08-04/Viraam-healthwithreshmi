@@ -1,6 +1,12 @@
 import { useState } from 'react';
 import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
-import { COUNTRY_CODES, PASS_PRICE, RAZORPAY_URL, SAFETY_PILLARS } from '../data/viraamData';
+import {
+  buildRazorpayUrl,
+  COUNTRY_CODES,
+  PASS_PRICE,
+  RAZORPAY_URL,
+  SAFETY_PILLARS,
+} from '../data/viraamData';
 import { db } from '../lib/firebase';
 
 export default function NeonBandAndReserve({ quizResult }) {
@@ -8,14 +14,12 @@ export default function NeonBandAndReserve({ quizResult }) {
   const [countryCode, setCountryCode] = useState('+91');
   const [whatsapp, setWhatsapp] = useState('');
   const [email, setEmail] = useState('');
-  const [seats, setSeats] = useState(1);
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [checkoutUrl, setCheckoutUrl] = useState(RAZORPAY_URL);
 
-  const spotsInt = Math.min(4, Math.max(1, Math.trunc(Number(seats) || 1)));
-  const totalAmount = PASS_PRICE * spotsInt;
-  const formattedTotal = totalAmount.toLocaleString('en-IN');
+  const formattedTotal = PASS_PRICE.toLocaleString('en-IN');
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -43,6 +47,14 @@ export default function NeonBandAndReserve({ quizResult }) {
     setError('');
     setSaving(true);
 
+    const razorpayPhone = countryCode === '+91' ? digitsOnly : `${countryCode}${digitsOnly}`;
+    const targetUrl = buildRazorpayUrl({
+      fullName: cleanName,
+      email: cleanEmail,
+      phone: razorpayPhone,
+    });
+    setCheckoutUrl(targetUrl);
+
     // Pre-open payment window synchronously so browsers never block it after async Firestore write
     const payWin = window.open('about:blank', '_blank');
 
@@ -51,9 +63,9 @@ export default function NeonBandAndReserve({ quizResult }) {
         fullName: cleanName,
         whatsapp: formattedWhatsapp,
         email: cleanEmail,
-        spots: spotsInt,
-        pricePerSeat: 2999,
-        totalAmount: spotsInt * 2999,
+        spots: 1,
+        pricePerSeat: PASS_PRICE,
+        totalAmount: PASS_PRICE,
         status: 'pending',
         quizBadge: quizResult ? `${quizResult.match} · ${quizResult.badge}` : '',
         createdAt: serverTimestamp(),
@@ -64,15 +76,14 @@ export default function NeonBandAndReserve({ quizResult }) {
         new Promise((resolve) => setTimeout(resolve, 4500)),
       ]);
     } catch (err) {
-      // Do not block paying guest even if Firestore write hits a network hiccup
       console.error('Firestore registration error:', err);
     } finally {
       setSaving(false);
       setSubmitted(true);
       if (payWin) {
-        payWin.location.href = RAZORPAY_URL;
+        payWin.location.href = targetUrl;
       } else {
-        window.open(RAZORPAY_URL, '_blank', 'noopener,noreferrer');
+        window.open(targetUrl, '_blank', 'noopener,noreferrer');
       }
     }
   };
@@ -109,7 +120,7 @@ export default function NeonBandAndReserve({ quizResult }) {
             </span>
           </h2>
           <p className="price__per" data-rise="">
-            Inaugural pass, per guest.
+            Inaugural pass, per guest (1 seat per booking).
           </p>
           <p className="price__body" data-rise="">
             Nagpur (In Person) · Sun, 3rd Jan • 5:30 – 8 PM. Theme: Letting Go of 2026 &amp;
@@ -131,20 +142,19 @@ export default function NeonBandAndReserve({ quizResult }) {
               <span>{quizResult.badge}</span>
             </div>
           )}
-          <p className="reserve-card__kicker mono">WOMEN ONLY · SEATS CONFIRMED ON PAYMENT</p>
+          <p className="reserve-card__kicker mono">WOMEN ONLY · 1 SEAT PER REGISTRATION</p>
           <h3 className="reserve-card__title">Reserve your seat</h3>
           <p className="reserve-card__sub">
-            Enter your details below and complete payment via Razorpay. Unpaid submissions do not
-            hold a seat.
+            Enter your details below — they auto-fill on Razorpay. Unpaid submissions do not hold
+            a seat.
           </p>
 
           {submitted ? (
             <div className="reserve-confirm">
               <h4>Opening Razorpay Checkout…</h4>
               <p>
-                Pass reserved for <strong>{fullName}</strong> ({seats}{' '}
-                {seats === 1 ? 'seat' : 'seats'} · ₹{formattedTotal}). Once payment finishes, we
-                will send the exact Nagpur venue and preparation notes to{' '}
+                Pass prepared for <strong>{fullName}</strong> (1 seat · ₹{formattedTotal}). Once
+                payment finishes, we will send the exact Nagpur venue and preparation notes to{' '}
                 <strong>
                   {countryCode} {whatsapp}
                 </strong>
@@ -152,7 +162,7 @@ export default function NeonBandAndReserve({ quizResult }) {
               </p>
               <a
                 className="btn btn--neon"
-                href={RAZORPAY_URL}
+                href={checkoutUrl}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -167,7 +177,7 @@ export default function NeonBandAndReserve({ quizResult }) {
                 onClick={() => setSubmitted(false)}
                 style={{ justifySelf: 'start' }}
               >
-                Edit or reserve additional seats
+                Edit my details
               </button>
             </div>
           ) : (
@@ -221,22 +231,8 @@ export default function NeonBandAndReserve({ quizResult }) {
                 />
               </div>
 
-              <div className="field">
-                <label htmlFor="viraam-seats">NUMBER OF SEATS</label>
-                <select
-                  id="viraam-seats"
-                  value={seats}
-                  onChange={(e) => setSeats(Number(e.target.value))}
-                >
-                  <option value={1}>1 seat — ₹2,999</option>
-                  <option value={2}>2 seats — ₹5,998</option>
-                  <option value={3}>3 seats — ₹8,997</option>
-                  <option value={4}>4 seats — ₹11,996</option>
-                </select>
-              </div>
-
               <div className="reserve-total">
-                <span>PASS TOTAL</span>
+                <span>1 SEAT · INAUGURAL PASS</span>
                 <strong>₹{formattedTotal}</strong>
               </div>
 
@@ -255,7 +251,7 @@ export default function NeonBandAndReserve({ quizResult }) {
                   →
                 </span>
               </button>
-              <p className="reserve-note">INSTANT REDIRECT TO RAZORPAY CHECKOUT</p>
+              <p className="reserve-note">AUTO-FILLED RAZORPAY CHECKOUT · RAZORPAY.COM/VIRAAM</p>
             </form>
           )}
         </div>

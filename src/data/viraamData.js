@@ -1,5 +1,13 @@
-export const RAZORPAY_URL = 'https://rzp.io/rzp/Viraam';
+export const RAZORPAY_URL = 'https://pages.razorpay.com/Viraam';
 export const PASS_PRICE = 2999;
+
+export function buildRazorpayUrl({ fullName, email, phone }) {
+  const url = new URL(RAZORPAY_URL);
+  if (fullName) url.searchParams.set('full_name', fullName);
+  if (email) url.searchParams.set('email', email);
+  if (phone) url.searchParams.set('phone', phone);
+  return url.toString();
+}
 
 export const CIRCLE_OPTIONS = [
   { id: 'women', label: 'Women Only', meta: 'Sun, 3rd Jan · 5:30–8 PM' },
@@ -209,6 +217,6 @@ export const FAQS = [
   {
     id: 'qa6',
     q: 'How many seats are in the circle, and can I book for a friend?',
-    a: 'The circle is intentionally kept intimate with limited seats so Reshmi can hold the room personally. You can reserve 1 to 4 seats in a single checkout below for sisters, friends, or women in your circle.',
+    a: 'The circle is intentionally kept intimate with limited seats so Reshmi can hold the room personally. Each guest books 1 seat individually so we can verify every attendee and send venue instructions directly on her WhatsApp and email.',
   },
 ];

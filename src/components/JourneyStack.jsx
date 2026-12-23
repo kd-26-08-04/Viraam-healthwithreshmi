@@ -140,10 +140,10 @@ export default function JourneyStack() {
             </p>
             <figure className="card__media">
               <img
-                src="/images/story-rest.jpg"
-                alt="Woman resting peacefully on a mat under a cozy blanket wearing an eye mask and headphones"
-                width="1199"
-                height="801"
+                src="/images/hero-breathwork.jpg"
+                alt="Two women resting peacefully side by side on mats under cozy blankets with black silk eye masks and glowing headphones"
+                width="864"
+                height="1152"
                 loading="lazy"
               />
             </figure>
