@@ -1,0 +1,48 @@
+import { useRef } from 'react';
+import IslandNav from './components/IslandNav';
+import HeroSection from './components/HeroSection';
+import FeelAndGather from './components/FeelAndGather';
+import JourneyStack from './components/JourneyStack';
+import SlotAndFacilitator from './components/SlotAndFacilitator';
+import NeonBandAndReserve from './components/NeonBandAndReserve';
+import FaqAndFooter from './components/FaqAndFooter';
+import { useOddtablesMotion } from './hooks/useOddtablesMotion';
+
+export default function App() {
+  const rootRef = useRef(null);
+  const lenisRef = useRef(null);
+
+  useOddtablesMotion(rootRef, lenisRef);
+
+  const handleNavigate = (target) => {
+    const el = document.querySelector(target);
+    if (!el) return;
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(el, { offset: -20 });
+    } else {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  return (
+    <div className="lp-root ot2 js" ref={rootRef}>
+      <div className="tint" aria-hidden="true" />
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+
+      <IslandNav onNavigate={handleNavigate} />
+
+      <main id="main">
+        <HeroSection onReserveClick={() => handleNavigate('#reserve')} />
+        <FeelAndGather />
+        <JourneyStack />
+        <SlotAndFacilitator />
+        <NeonBandAndReserve />
+        <FaqAndFooter onNavigate={handleNavigate} />
+      </main>
+
+      <div className="grain" aria-hidden="true" />
+    </div>
+  );
+}
