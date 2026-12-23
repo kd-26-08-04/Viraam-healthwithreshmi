@@ -1,43 +1,7 @@
-import { useEffect, useState } from 'react';
-
 const FEEL_LINE_1 = 'When did your nervous system last exhale? You wake up already running — everyone’s needs before your own.';
 const FEEL_LINE_2 = 'Viraam is that pause, returned to you.';
 
 export default function FeelAndGather() {
-  const [breathing, setBreathing] = useState(false);
-  const [phase, setPhase] = useState('inhale'); // 'inhale' (4s) | 'exhale' (6s)
-  const [count, setCount] = useState(4);
-
-  useEffect(() => {
-    if (!breathing) {
-      setPhase('inhale');
-      setCount(4);
-      return undefined;
-    }
-
-    let currentPhase = 'inhale';
-    let remaining = 4;
-    setPhase('inhale');
-    setCount(4);
-
-    const timer = setInterval(() => {
-      remaining -= 1;
-      if (remaining <= 0) {
-        if (currentPhase === 'inhale') {
-          currentPhase = 'exhale';
-          remaining = 6;
-        } else {
-          currentPhase = 'inhale';
-          remaining = 4;
-        }
-        setPhase(currentPhase);
-      }
-      setCount(remaining);
-    }, 1000);
-
-    return () => clearInterval(timer);
-  }, [breathing]);
-
   return (
     <>
       <section className="feel" id="story" aria-label="The Invitation" data-feel="">
@@ -143,47 +107,6 @@ export default function FeelAndGather() {
               <li data-cap="">Women across Nagpur, stepping out of autopilot.</li>
               <li data-cap="">One quiet room. One shared exhale. Sun, 3rd Jan.</li>
             </ol>
-
-            <div className="breath-demo">
-              <div className="breath-demo__orb-wrap">
-                <div
-                  className="breath-demo__halo"
-                  style={{
-                    transform: breathing
-                      ? phase === 'inhale'
-                        ? 'scale(1.18)'
-                        : 'scale(0.84)'
-                      : 'scale(1)',
-                    transitionDuration: breathing ? (phase === 'inhale' ? '4s' : '6s') : '0.5s',
-                  }}
-                />
-                <span className="breath-demo__core">
-                  {breathing ? `${count}s` : '4–6'}
-                </span>
-              </div>
-
-              <div className="breath-demo__meta">
-                <p className="breath-demo__eyebrow">TRY IT NOW · ONE SLOW BREATH</p>
-                <h3 className="breath-demo__title">
-                  {breathing
-                    ? phase === 'inhale'
-                      ? 'Breathe in slowly · 4'
-                      : 'Breathe out gently · 6'
-                    : 'To soften the noise. To return home.'}
-                </h3>
-                <p className="breath-demo__sub">
-                  Inhale for 4 counts, exhale slowly for 6 counts to signal safety to your body.
-                </p>
-              </div>
-
-              <button
-                type="button"
-                className={`breath-demo__btn ${breathing ? 'is-active' : ''}`}
-                onClick={() => setBreathing((prev) => !prev)}
-              >
-                {breathing ? 'STOP' : 'START BREATH'}
-              </button>
-            </div>
           </div>
         </div>
       </section>
