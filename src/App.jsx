@@ -20,7 +20,7 @@ export default function App() {
     const el = document.querySelector(target);
     if (!el) return;
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(el, { offset: -20 });
+      lenisRef.current.scrollTo(el, { offset: -88 });
     } else {
       el.scrollIntoView({ behavior: 'smooth' });
     }
