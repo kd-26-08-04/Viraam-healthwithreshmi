@@ -1,5 +1,7 @@
 import { useState } from 'react';
+import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
 import { COUNTRY_CODES, PASS_PRICE, RAZORPAY_URL, SAFETY_PILLARS } from '../data/viraamData';
+import { db } from '../lib/firebase';
 
 export default function NeonBandAndReserve({ quizResult }) {
   const [fullName, setFullName] = useState('');
@@ -8,29 +10,71 @@ export default function NeonBandAndReserve({ quizResult }) {
   const [email, setEmail] = useState('');
   const [seats, setSeats] = useState(1);
   const [error, setError] = useState('');
+  const [saving, setSaving] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
-  const totalAmount = PASS_PRICE * seats;
+  const spotsInt = Math.min(4, Math.max(1, Math.trunc(Number(seats) || 1)));
+  const totalAmount = PASS_PRICE * spotsInt;
   const formattedTotal = totalAmount.toLocaleString('en-IN');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!fullName.trim()) {
-      setError('Please enter your full name.');
+    if (saving) return;
+
+    const cleanName = fullName.trim();
+    const cleanPhone = whatsapp.trim();
+    const digitsOnly = cleanPhone.replace(/\D/g, '');
+    const formattedWhatsapp = `${countryCode} ${cleanPhone}`.slice(0, 30);
+    const cleanEmail = email.trim();
+
+    if (cleanName.length < 2 || cleanName.length > 120) {
+      setError('Please enter your full name (at least 2 characters).');
       return;
     }
-    if (whatsapp.replace(/\D/g, '').length < 7) {
+    if (digitsOnly.length < 7 || formattedWhatsapp.length < 10) {
       setError('Please enter a valid WhatsApp number so we can share the studio address.');
       return;
     }
-    if (!email.trim() || !email.includes('@')) {
+    if (cleanEmail.length < 5 || cleanEmail.length > 160 || !cleanEmail.includes('@')) {
       setError('Please enter a valid email address.');
       return;
     }
 
     setError('');
-    setSubmitted(true);
-    window.open(RAZORPAY_URL, '_blank', 'noopener,noreferrer');
+    setSaving(true);
+
+    // Pre-open payment window synchronously so browsers never block it after async Firestore write
+    const payWin = window.open('about:blank', '_blank');
+
+    try {
+      const savePromise = addDoc(collection(db, 'registrations'), {
+        fullName: cleanName,
+        whatsapp: formattedWhatsapp,
+        email: cleanEmail,
+        spots: spotsInt,
+        pricePerSeat: 2999,
+        totalAmount: spotsInt * 2999,
+        status: 'pending',
+        quizBadge: quizResult ? `${quizResult.match} · ${quizResult.badge}` : '',
+        createdAt: serverTimestamp(),
+      });
+
+      await Promise.race([
+        savePromise,
+        new Promise((resolve) => setTimeout(resolve, 4500)),
+      ]);
+    } catch (err) {
+      // Do not block paying guest even if Firestore write hits a network hiccup
+      console.error('Firestore registration error:', err);
+    } finally {
+      setSaving(false);
+      setSubmitted(true);
+      if (payWin) {
+        payWin.location.href = RAZORPAY_URL;
+      } else {
+        window.open(RAZORPAY_URL, '_blank', 'noopener,noreferrer');
+      }
+    }
   };
 
   return (
@@ -198,8 +242,15 @@ export default function NeonBandAndReserve({ quizResult }) {
 
               {error && <p className="reserve-error">{error}</p>}
 
-              <button type="submit" className="btn btn--neon" style={{ width: '100%', justifyContent: 'space-between' }}>
-                <span>Lock my seat &amp; pay ₹{formattedTotal}</span>
+              <button
+                type="submit"
+                disabled={saving}
+                className="btn btn--neon"
+                style={{ width: '100%', justifyContent: 'space-between', opacity: saving ? 0.78 : 1 }}
+              >
+                <span>
+                  {saving ? 'Saving seat & opening Razorpay…' : `Lock my seat & pay ₹${formattedTotal}`}
+                </span>
                 <span className="btn__orb" aria-hidden="true">
                   →
                 </span>
