@@ -52,21 +52,39 @@ export default function FaqAndFooter({ onNavigate }) {
               <circle cx="42" cy="75" r="10" fill="#FF1486" />
             </svg>
           </div>
-          <p className="foot__close" data-split-chars="" aria-label="Come pause. See you Jan 3rd.">
-            {'Come pause.'.split('').map((ch, idx) => (
-              <span className="ch" key={idx}>
-                {ch === ' ' ? '\u00A0' : ch}
+          <p
+            className="foot__close foot__close--lg"
+            data-split-chars=""
+            aria-label="2027 will ask a lot of you. Begin it with something for yourself."
+          >
+            {'2027 will ask a lot of you.'.split(' ').map((word, wIdx) => (
+              <span className="wd" key={`f1w-${wIdx}`} style={{ display: 'inline-block', marginRight: '0.24em' }}>
+                {word.split('').map((ch, cIdx) => (
+                  <span className="ch" key={`f1-${wIdx}-${cIdx}`}>
+                    {ch}
+                  </span>
+                ))}
               </span>
             ))}
+            <span className="foot__close-accent">
+              {'Begin it with something for yourself.'.split(' ').map((word, wIdx) => (
+                <span className="wd" key={`f2w-${wIdx}`} style={{ display: 'inline-block', marginRight: '0.24em' }}>
+                  {word.split('').map((ch, cIdx) => (
+                    <span className="ch" key={`f2-${wIdx}-${cIdx}`}>
+                      {ch}
+                    </span>
+                  ))}
+                </span>
+              ))}
+            </span>
           </p>
         </div>
 
         <p className="foot__sign mono">
-          VIRAAM (विराम) · BREATHE WITH RESHMI · NAGPUR WOMEN ONLY CIRCLE
+          VIRAAM (विराम) · BREATHE WITH RESHMI · NAGPUR · 12 SEATS ONLY
         </p>
         <p className="foot__ps">
-          Somewhere between busy and tired, we forgot how to pause. Come remember on Sunday, 3rd
-          January, 5:30 to 8:00 PM.
+          Sun, 3 Jan · 5:30–8 PM · Nagpur · ₹2,999.
         </p>
         <p className="foot__ps foot__ps--contact">
           P.S. Questions? Write to{' '}
@@ -81,7 +99,7 @@ export default function FaqAndFooter({ onNavigate }) {
             onNavigate('#reserve');
           }}
         >
-          <span>Reserve your seat · ₹2,999</span>
+          <span>Yes, this evening is mine · ₹2,999</span>
           <span className="btn__orb" aria-hidden="true">
             →
           </span>
@@ -89,13 +107,22 @@ export default function FaqAndFooter({ onNavigate }) {
 
         <nav className="foot__links mono" aria-label="Footer navigation">
           <a
-            href="#story"
+            href="#pain"
             onClick={(e) => {
               e.preventDefault();
-              onNavigate('#story');
+              onNavigate('#pain');
             }}
           >
-            The Invitation
+            Why You Need This
+          </a>
+          <a
+            href="#quiz"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('#quiz');
+            }}
+          >
+            Take the Quiz
           </a>
           <a
             href="#week"
@@ -104,7 +131,7 @@ export default function FaqAndFooter({ onNavigate }) {
               onNavigate('#week');
             }}
           >
-            Inside the Room
+            The Experience
           </a>
           <a
             href="#facilitator"
@@ -116,22 +143,13 @@ export default function FaqAndFooter({ onNavigate }) {
             Reshmi Verma
           </a>
           <a
-            href="#safety"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate('#safety');
-            }}
-          >
-            Held With Care
-          </a>
-          <a
             href="#faq"
             onClick={(e) => {
               e.preventDefault();
               onNavigate('#faq');
             }}
           >
-            Essential Details
+            Questions
           </a>
           <a href={RAZORPAY_URL} target="_blank" rel="noopener noreferrer">
             Razorpay Checkout

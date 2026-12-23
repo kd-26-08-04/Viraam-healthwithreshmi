@@ -333,15 +333,13 @@ export function useOddtablesMotion(rootRef, lenisRef) {
         });
       }
 
-      // 10. Fullscreen Neon Pink tint transition for Safety + Price + Reserve
+      // 10. Fullscreen Neon Pink tint transition for Price + Reserve
       const tint = root.querySelector('.tint');
-      const safetyEl = root.querySelector('#safety');
       const priceEl = root.querySelector('#price');
-      if (tint && safetyEl && priceEl) {
+      if (tint && priceEl) {
         ScrollTrigger.create({
-          trigger: safetyEl,
+          trigger: priceEl,
           start: 'top 62%',
-          endTrigger: priceEl,
           end: 'bottom 38%',
           onEnter: () => gsap.to(tint, { opacity: 1, duration: 0.55, ease: 'power2.out' }),
           onLeave: () => gsap.to(tint, { opacity: 0, duration: 0.55, ease: 'power2.out' }),
@@ -369,14 +367,14 @@ export function useOddtablesMotion(rootRef, lenisRef) {
         const chars = container.querySelectorAll('.ch');
         if (!chars.length) return;
         gsap.from(chars, {
-          yPercent: 55,
+          yPercent: 45,
           opacity: 0,
-          duration: 0.65,
-          stagger: 0.035,
+          duration: 0.45,
+          stagger: chars.length > 15 ? 0.014 : 0.035,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: container,
-            start: 'top 86%',
+            start: 'top 92%',
             once: true,
           },
         });

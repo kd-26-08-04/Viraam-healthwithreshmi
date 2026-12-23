@@ -1,15 +1,15 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
 import {
   buildRazorpayUrl,
   COUNTRY_CODES,
   PASS_PRICE,
   RAZORPAY_URL,
-  SAFETY_PILLARS,
 } from '../data/viraamData';
 import { db } from '../lib/firebase';
 
 export default function NeonBandAndReserve({ quizResult }) {
+  const nameInputRef = useRef(null);
   const [fullName, setFullName] = useState('');
   const [countryCode, setCountryCode] = useState('+91');
   const [whatsapp, setWhatsapp] = useState('');
@@ -55,7 +55,6 @@ export default function NeonBandAndReserve({ quizResult }) {
     });
     setCheckoutUrl(targetUrl);
 
-    // Pre-open payment window synchronously so browsers never block it after async Firestore write
     const payWin = window.open('about:blank', '_blank');
 
     try {
@@ -89,173 +88,161 @@ export default function NeonBandAndReserve({ quizResult }) {
   };
 
   return (
-    <>
-      <section className="safety" id="safety" aria-labelledby="safety-title">
-        <h2 id="safety-title" data-rise="">
-          Held with care, by design.
+    <section className="price" id="price" aria-labelledby="price-title">
+      <div>
+        <p className="price__eyebrow mono" data-rise="">
+          WOMEN ONLY · 12 SEATS ONLY · NAGPUR
+        </p>
+        <h2 className="price__amount" id="price-title">
+          <span className="price__rupee">₹</span>
+          <span data-split-chars="" aria-label="2,999">
+            {'2,999'.split('').map((ch, idx) => (
+              <span className="ch" key={idx}>
+                {ch}
+              </span>
+            ))}
+          </span>
         </h2>
-        <ul className="safety__list">
-          {SAFETY_PILLARS.map((item) => (
-            <li key={item.title} data-rise="">
-              <h3>{item.title}</h3>
-              <p>{item.body}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
+        <p className="price__per" data-rise="">
+          You&apos;ve spent more on things you didn&apos;t even need.
+        </p>
+        <p className="price__body" data-rise="">
+          A 1:1 session with Reshmi is ₹3,000. This is a full 2.5-hour evening for ₹2,999.
+        </p>
+        <button
+          type="button"
+          className="btn btn--ink btn--lg"
+          data-rise=""
+          onClick={() => nameInputRef.current?.focus()}
+        >
+          <span>Yes, this evening is mine</span>
+          <span className="btn__orb" aria-hidden="true">
+            →
+          </span>
+        </button>
+      </div>
 
-      <section className="price" id="price" aria-labelledby="price-title">
-        <div>
-          <p className="price__eyebrow mono" data-rise="">
-            JOIN THE WOMEN-ONLY CIRCLE · FILLING FAST
-          </p>
-          <h2 className="price__amount" id="price-title">
-            <span className="price__rupee">₹</span>
-            <span data-split-chars="" aria-label="2,999">
-              {'2,999'.split('').map((ch, idx) => (
-                <span className="ch" key={idx}>
-                  {ch}
-                </span>
-              ))}
-            </span>
-          </h2>
-          <p className="price__per" data-rise="">
-            Inaugural pass, per guest (1 seat per booking).
-          </p>
-          <p className="price__body" data-rise="">
-            Nagpur (In Person) · Sun, 3rd Jan · 5:30 to 8 PM. Theme: Letting Go of 2026 &amp;
-            Welcoming 2027.
-          </p>
-          <ul className="price__highlights" data-rise="">
-            <li>Immersive breathwork through sound, a first in Central India</li>
-            <li>Guided nervous system reset and facilitated journaling</li>
-            <li>Exclusively for women, limited seats, held personally by Reshmi</li>
-            <li>Instant Razorpay checkout · Exact studio address shared on WhatsApp</li>
-          </ul>
-        </div>
+      <div className="reserve-card" id="reserve" data-rise="">
+        {quizResult && (
+          <div className="reserve-quiz-pill mono">
+            <span>✦ {quizResult.match}</span>
+            <span>·</span>
+            <span>{quizResult.badge}</span>
+          </div>
+        )}
+        <p className="reserve-card__kicker mono">12 SEATS ONLY · 1 SEAT PER BOOKING</p>
+        <h3 className="reserve-card__title">Reserve your seat</h3>
+        <p className="reserve-card__sub">
+          Sun, 3 Jan · 5:30–8 PM · Nagpur. Your details auto-fill on Razorpay.
+        </p>
 
-        <div className="reserve-card" id="reserve" data-rise="">
-          {quizResult && (
-            <div className="reserve-quiz-pill mono">
-              <span>✦ {quizResult.match}</span>
-              <span>·</span>
-              <span>{quizResult.badge}</span>
+        {submitted ? (
+          <div className="reserve-confirm">
+            <h4>Opening Razorpay Checkout…</h4>
+            <p>
+              Pass prepared for <strong>{fullName}</strong> (1 seat · ₹{formattedTotal}). Once
+              payment finishes, we will send the exact Nagpur venue and timing to{' '}
+              <strong>
+                {countryCode} {whatsapp}
+              </strong>
+              .
+            </p>
+            <a
+              className="btn btn--neon"
+              href={checkoutUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Proceed to Razorpay</span>
+              <span className="btn__orb" aria-hidden="true">
+                →
+              </span>
+            </a>
+            <button
+              type="button"
+              className="opt"
+              onClick={() => setSubmitted(false)}
+              style={{ justifySelf: 'start' }}
+            >
+              Edit my details
+            </button>
+          </div>
+        ) : (
+          <form className="reserve-form" onSubmit={handleSubmit} noValidate>
+            <div className="field">
+              <label htmlFor="viraam-name">FULL NAME</label>
+              <input
+                ref={nameInputRef}
+                id="viraam-name"
+                type="text"
+                placeholder="Your full name"
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
+                required
+              />
             </div>
-          )}
-          <p className="reserve-card__kicker mono">WOMEN ONLY · 1 SEAT PER REGISTRATION</p>
-          <h3 className="reserve-card__title">Reserve your seat</h3>
-          <p className="reserve-card__sub">
-            Enter your details below to auto-fill Razorpay checkout. Unpaid submissions do not hold
-            a seat.
-          </p>
 
-          {submitted ? (
-            <div className="reserve-confirm">
-              <h4>Opening Razorpay Checkout…</h4>
-              <p>
-                Pass prepared for <strong>{fullName}</strong> (1 seat · ₹{formattedTotal}). Once
-                payment finishes, we will send the exact Nagpur venue and preparation notes to{' '}
-                <strong>
-                  {countryCode} {whatsapp}
-                </strong>
-                .
-              </p>
-              <a
-                className="btn btn--neon"
-                href={checkoutUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span>Proceed to Razorpay</span>
-                <span className="btn__orb" aria-hidden="true">
-                  →
-                </span>
-              </a>
-              <button
-                type="button"
-                className="opt"
-                onClick={() => setSubmitted(false)}
-                style={{ justifySelf: 'start' }}
-              >
-                Edit my details
-              </button>
-            </div>
-          ) : (
-            <form className="reserve-form" onSubmit={handleSubmit} noValidate>
-              <div className="field">
-                <label htmlFor="viraam-name">FULL NAME</label>
+            <div className="field">
+              <label htmlFor="viraam-phone">WHATSAPP NUMBER</label>
+              <div className="phone-row">
+                <select
+                  aria-label="Country code"
+                  value={countryCode}
+                  onChange={(e) => setCountryCode(e.target.value)}
+                >
+                  {COUNTRY_CODES.map((c) => (
+                    <option key={c.label} value={c.code}>
+                      {c.label}
+                    </option>
+                  ))}
+                </select>
                 <input
-                  id="viraam-name"
-                  type="text"
-                  placeholder="Your full name"
-                  value={fullName}
-                  onChange={(e) => setFullName(e.target.value)}
+                  id="viraam-phone"
+                  type="tel"
+                  placeholder="98XXX XXXXX"
+                  value={whatsapp}
+                  onChange={(e) => setWhatsapp(e.target.value)}
                   required
                 />
               </div>
+            </div>
 
-              <div className="field">
-                <label htmlFor="viraam-phone">WHATSAPP NUMBER</label>
-                <div className="phone-row">
-                  <select
-                    aria-label="Country code"
-                    value={countryCode}
-                    onChange={(e) => setCountryCode(e.target.value)}
-                  >
-                    {COUNTRY_CODES.map((c) => (
-                      <option key={c.label} value={c.code}>
-                        {c.label}
-                      </option>
-                    ))}
-                  </select>
-                  <input
-                    id="viraam-phone"
-                    type="tel"
-                    placeholder="98XXX XXXXX"
-                    value={whatsapp}
-                    onChange={(e) => setWhatsapp(e.target.value)}
-                    required
-                  />
-                </div>
-              </div>
+            <div className="field">
+              <label htmlFor="viraam-email">EMAIL ADDRESS</label>
+              <input
+                id="viraam-email"
+                type="email"
+                placeholder="you@example.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+              />
+            </div>
 
-              <div className="field">
-                <label htmlFor="viraam-email">EMAIL ADDRESS</label>
-                <input
-                  id="viraam-email"
-                  type="email"
-                  placeholder="you@example.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                />
-              </div>
+            <div className="reserve-total">
+              <span>1 SEAT · 2.5-HOUR EVENING</span>
+              <strong>₹{formattedTotal}</strong>
+            </div>
 
-              <div className="reserve-total">
-                <span>1 SEAT · INAUGURAL PASS</span>
-                <strong>₹{formattedTotal}</strong>
-              </div>
+            {error && <p className="reserve-error">{error}</p>}
 
-              {error && <p className="reserve-error">{error}</p>}
-
-              <button
-                type="submit"
-                disabled={saving}
-                className="btn btn--neon"
-                style={{ width: '100%', justifyContent: 'space-between', opacity: saving ? 0.78 : 1 }}
-              >
-                <span>
-                  {saving ? 'Saving seat & opening Razorpay…' : `Lock my seat & pay ₹${formattedTotal}`}
-                </span>
-                <span className="btn__orb" aria-hidden="true">
-                  →
-                </span>
-              </button>
-              <p className="reserve-note">AUTO-FILLED RAZORPAY CHECKOUT · RAZORPAY.COM/VIRAAM</p>
-            </form>
-          )}
-        </div>
-      </section>
-    </>
+            <button
+              type="submit"
+              disabled={saving}
+              className="btn btn--neon"
+              style={{ width: '100%', justifyContent: 'space-between', opacity: saving ? 0.78 : 1 }}
+            >
+              <span>
+                {saving ? 'Saving seat & opening Razorpay…' : 'Yes, this evening is mine'}
+              </span>
+              <span className="btn__orb" aria-hidden="true">
+                →
+              </span>
+            </button>
+            <p className="reserve-note">AUTO-FILLED RAZORPAY CHECKOUT · ₹{formattedTotal}</p>
+          </form>
+        )}
+      </div>
+    </section>
   );
 }

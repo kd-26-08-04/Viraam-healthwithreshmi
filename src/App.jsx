@@ -1,10 +1,10 @@
 import { lazy, Suspense, useRef, useState } from 'react';
 import IslandNav from './components/IslandNav';
 import HeroSection from './components/HeroSection';
-import FeelAndGather from './components/FeelAndGather';
-import JourneyStack from './components/JourneyStack';
-import SlotAndFacilitator from './components/SlotAndFacilitator';
+import PainPoints from './components/PainPoints';
 import PauseQuiz from './components/PauseQuiz';
+import JourneyStack from './components/JourneyStack';
+import FacilitatorSection from './components/FacilitatorSection';
 import NeonBandAndReserve from './components/NeonBandAndReserve';
 import FaqAndFooter from './components/FaqAndFooter';
 import { useOddtablesMotion } from './hooks/useOddtablesMotion';
@@ -57,13 +57,13 @@ export default function App() {
           onReserveClick={() => handleNavigate('#reserve')}
           onQuizClick={() => handleNavigate('#quiz')}
         />
-        <FeelAndGather />
+        <PainPoints />
         <PauseQuiz
           onComplete={setQuizResult}
           onProceedToPay={() => handleNavigate('#reserve')}
         />
         <JourneyStack />
-        <SlotAndFacilitator />
+        <FacilitatorSection />
         <NeonBandAndReserve quizResult={quizResult} />
         <FaqAndFooter onNavigate={handleNavigate} />
       </main>

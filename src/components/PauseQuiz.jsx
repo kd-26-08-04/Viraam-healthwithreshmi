@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { PAUSE_QUIZ, getQuizOutcome } from '../data/viraamData';
 
 export default function PauseQuiz({ onComplete, onProceedToPay }) {
-  const [step, setStep] = useState(0); // 0..4 questions, 5 = result
+  const [step, setStep] = useState(0); // 0..2 questions, 3 = result
   const [answers, setAnswers] = useState({});
   const [animating, setAnimating] = useState(false);
 
@@ -45,111 +45,111 @@ export default function PauseQuiz({ onComplete, onProceedToPay }) {
           <div className="quiz-sec__intro">
             <span className="quiz-live-pill mono">
               <span className="hero__badge-dot" aria-hidden="true" />
-              QUICK QUIZ · 5 YES OR NO QUESTIONS
+              QUICK QUIZ · 3 QUESTIONS
             </span>
             <h2 className="quiz-sec__title" id="quiz-title">
-              Take the quiz. See if VIRAAM is for you.
+              Take the quiz. Get an honest answer.
             </h2>
             <p className="quiz-sec__sub">
-              Answer 5 simple Yes or No questions with no sign up required. Find out in seconds if
-              this women only breathwork evening is right for you.
+              Three quick Yes or No questions with no sign-up required. See if this evening is
+              genuinely what you need right now.
             </p>
             <div className="quiz-sec__stats mono">
-              <span>5 QUESTIONS</span>
+              <span>3 QUESTIONS</span>
               <span>·</span>
-              <span>YES / NO</span>
+              <span>YES OR NO</span>
               <span>·</span>
-              <span>INSTANT RESULT</span>
+              <span>12 SEATS ONLY</span>
             </div>
           </div>
 
           <div className="quiz-card">
-          <div className="quiz-card__bar" aria-hidden="true">
-            <div className="quiz-card__fill" style={{ width: `${progressPct}%` }} />
-          </div>
+            <div className="quiz-card__bar" aria-hidden="true">
+              <div className="quiz-card__fill" style={{ width: `${progressPct}%` }} />
+            </div>
 
-          {!isFinished ? (
-            <div className={`quiz-card__body ${animating ? 'is-fading' : ''}`}>
-              <div className="quiz-card__top mono">
-                <span>
-                  QUESTION {String(step + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
-                </span>
-                {step > 0 && (
+            {!isFinished ? (
+              <div className={`quiz-card__body ${animating ? 'is-fading' : ''}`}>
+                <div className="quiz-card__top mono">
+                  <span>
+                    QUESTION {String(step + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+                  </span>
+                  {step > 0 && (
+                    <button
+                      type="button"
+                      className="quiz-back"
+                      onClick={() => setStep((s) => Math.max(0, s - 1))}
+                    >
+                      ← Back
+                    </button>
+                  )}
+                </div>
+
+                <h3 className="quiz-card__q">{currentQ.question}</h3>
+
+                <div className="quiz-yn" role="group" aria-label="Yes or No answer choices">
                   <button
                     type="button"
-                    className="quiz-back"
-                    onClick={() => setStep((s) => Math.max(0, s - 1))}
+                    className={`quiz-yn__btn quiz-yn__btn--yes ${
+                      answers[currentQ.id] === 'yes' ? 'is-picked' : ''
+                    }`}
+                    onClick={() => handleAnswer('yes')}
                   >
-                    ← Back
+                    <span className="quiz-yn__tag mono">YES</span>
+                    <span className="quiz-yn__txt">{currentQ.yesLabel}</span>
+                    <span className="quiz-yn__arrow" aria-hidden="true">
+                      →
+                    </span>
                   </button>
-                )}
+
+                  <button
+                    type="button"
+                    className={`quiz-yn__btn quiz-yn__btn--no ${
+                      answers[currentQ.id] === 'no' ? 'is-picked' : ''
+                    }`}
+                    onClick={() => handleAnswer('no')}
+                  >
+                    <span className="quiz-yn__tag mono">NO</span>
+                    <span className="quiz-yn__txt">{currentQ.noLabel}</span>
+                    <span className="quiz-yn__arrow" aria-hidden="true">
+                      →
+                    </span>
+                  </button>
+                </div>
               </div>
+            ) : (
+              <div className="quiz-result">
+                <div className="quiz-result__head">
+                  <span className="quiz-result__match mono">{outcome.match}</span>
+                  <span className="quiz-result__badge mono">{outcome.badge}</span>
+                </div>
 
-              <h3 className="quiz-card__q">{currentQ.question}</h3>
+                <h3 className="quiz-result__title">{outcome.headline}</h3>
+                <p className="quiz-result__summary">{outcome.summary}</p>
 
-              <div className="quiz-yn" role="group" aria-label="Yes or No answer choices">
-                <button
-                  type="button"
-                  className={`quiz-yn__btn quiz-yn__btn--yes ${
-                    answers[currentQ.id] === 'yes' ? 'is-picked' : ''
-                  }`}
-                  onClick={() => handleAnswer('yes')}
-                >
-                  <span className="quiz-yn__tag mono">YES</span>
-                  <span className="quiz-yn__txt">{currentQ.yesLabel}</span>
-                  <span className="quiz-yn__arrow" aria-hidden="true">
-                    →
-                  </span>
-                </button>
+                <ul className="quiz-result__perks">
+                  <li>Sun, 3 Jan · 5:30–8 PM · Nagpur · 12 seats only</li>
+                  <li>Guided breathwork, sound, and quiet stillness</li>
+                  <li>Held personally by Reshmi Verma · ₹2,999</li>
+                </ul>
 
-                <button
-                  type="button"
-                  className={`quiz-yn__btn quiz-yn__btn--no ${
-                    answers[currentQ.id] === 'no' ? 'is-picked' : ''
-                  }`}
-                  onClick={() => handleAnswer('no')}
-                >
-                  <span className="quiz-yn__tag mono">NO</span>
-                  <span className="quiz-yn__txt">{currentQ.noLabel}</span>
-                  <span className="quiz-yn__arrow" aria-hidden="true">
-                    →
-                  </span>
-                </button>
+                <div className="quiz-result__actions">
+                  <button
+                    type="button"
+                    className="btn btn--neon btn--lg"
+                    onClick={() => onProceedToPay && onProceedToPay()}
+                  >
+                    <span>{outcome.cta}</span>
+                    <span className="btn__orb" aria-hidden="true">
+                      →
+                    </span>
+                  </button>
+                  <button type="button" className="quiz-retake mono" onClick={handleRetake}>
+                    Retake quiz
+                  </button>
+                </div>
               </div>
-            </div>
-          ) : (
-            <div className="quiz-result">
-              <div className="quiz-result__head">
-                <span className="quiz-result__match mono">{outcome.match}</span>
-                <span className="quiz-result__badge mono">{outcome.badge}</span>
-              </div>
-
-              <h3 className="quiz-result__title">{outcome.headline}</h3>
-              <p className="quiz-result__summary">{outcome.summary}</p>
-
-              <ul className="quiz-result__perks">
-                <li>Nagpur · Sun, 3rd Jan · 5:30 to 8:00 PM (Women Only Circle)</li>
-                <li>Guided breathwork, immersive sound &amp; reflection</li>
-                <li>Personal guidance by Reshmi Verma · ₹2,999 Inaugural Pass</li>
-              </ul>
-
-              <div className="quiz-result__actions">
-                <button
-                  type="button"
-                  className="btn btn--neon btn--lg"
-                  onClick={() => onProceedToPay && onProceedToPay()}
-                >
-                  <span>{outcome.cta}</span>
-                  <span className="btn__orb" aria-hidden="true">
-                    →
-                  </span>
-                </button>
-                <button type="button" className="quiz-retake mono" onClick={handleRetake}>
-                  Retake quiz
-                </button>
-              </div>
-            </div>
-          )}
+            )}
           </div>
         </div>
       </div>

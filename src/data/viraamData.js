@@ -10,161 +10,103 @@ export function buildRazorpayUrl({ fullName, email, phone }) {
 }
 
 export const CIRCLE_OPTIONS = [
-  { id: 'women', label: 'Women Only', meta: 'Sun, 3rd Jan · 5:30 to 8 PM' },
-  { id: 'sound', label: 'Sound & Breath', meta: 'Conscious Connected Breathwork' },
-  { id: 'journal', label: 'Release & Reset', meta: 'Let Go 2026 · Welcome 2027' },
+  { id: 'women', label: 'Women Only', meta: 'Sun, 3 Jan · 5:30–8 PM' },
+  { id: 'sound', label: 'Immersive Sound', meta: 'Guided Breathwork' },
+  { id: 'seats', label: '12 Seats Only', meta: 'Nagpur · In Person' },
 ];
 
 export const EDITION_OPTIONS = [
-  { id: 'nagpur', label: 'Nagpur · Jan 3', meta: 'In Person · Inaugural Circle' },
-  { id: 'slots', label: 'Limited Seats', meta: 'Filling Fast · ₹2,999' },
-  { id: 'intimate', label: 'Quiet Circle', meta: '2.5 Hour Guided Evening' },
+  { id: 'nagpur', label: 'Nagpur · Jan 3', meta: '5:30–8 PM · In Person' },
+  { id: 'seats', label: '12 Seats Only', meta: 'Intimate Circle · ₹2,999' },
 ];
 
 export const NAV_LINKS = [
-  { label: 'The Invitation', href: '#story' },
-  { label: 'The Circle', href: '#gather' },
+  { label: 'Why You Need This', href: '#pain' },
   { label: 'Take the Quiz', href: '#quiz' },
-  { label: 'Inside the Room', href: '#week' },
-  { label: 'Your Facilitator', href: '#facilitator' },
-  { label: 'Held With Care', href: '#safety' },
-  { label: 'Reserve Your Seat', href: '#reserve' },
-  { label: 'Essential Details', href: '#faq' },
+  { label: 'The Experience', href: '#week' },
+  { label: 'Reshmi Verma', href: '#facilitator' },
+  { label: 'Reserve Seat', href: '#reserve' },
+  { label: 'Questions', href: '#faq' },
+];
+
+export const PAIN_POINTS = [
+  {
+    num: '01',
+    text: "You're tired, but your mind won't switch off at night.",
+  },
+  {
+    num: '02',
+    text: 'You snap at the people you love, then feel guilty.',
+  },
+  {
+    num: '03',
+    text: 'You finally sit down, and reach for your phone.',
+  },
+  {
+    num: '04',
+    text: "You remember everyone's needs. Nobody asks about yours.",
+  },
 ];
 
 export const PAUSE_QUIZ = [
   {
     id: 'q1',
     question:
-      'Do you wake up already feeling behind, putting everyone else’s needs before your own?',
-    yesLabel: 'Yes, almost every day',
-    noLabel: 'No, not really',
+      'Do you often lie awake at night tired, yet unable to switch your mind off?',
+    yesLabel: 'Yes, most nights',
+    noLabel: 'No, I rest easily',
   },
   {
     id: 'q2',
     question:
-      'Do your shoulders tighten or does your breath turn shallow during busy days without you noticing?',
-    yesLabel: 'Yes, that happens often',
-    noLabel: 'No, I stay relaxed',
+      'Do you carry everyone else’s needs all week while quietly putting yours last?',
+    yesLabel: 'Yes, that is me',
+    noLabel: 'No, I protect my time',
   },
   {
     id: 'q3',
     question:
-      'Are there quiet burdens, roles, or exhaustion from 2026 you are ready to lay down before 2027?',
-    yesLabel: 'Yes, I am ready to release',
-    noLabel: 'No, I feel complete',
-  },
-  {
-    id: 'q4',
-    question:
-      'Would 2.5 quiet hours of guided breath, music, and complete stillness feel like real relief?',
-    yesLabel: 'Yes, I need that space',
-    noLabel: 'No, I am unsure',
-  },
-  {
-    id: 'q5',
-    question:
-      'Do you want to step into 2027 feeling calmer, clearer, and supported inside a women only circle?',
-    yesLabel: 'Yes, count me in',
-    noLabel: 'No, maybe later',
+      'Would 2.5 guided hours with nothing expected of you feel like real relief before 2027?',
+    yesLabel: 'Yes, that is what I need',
+    noLabel: 'No, not right now',
   },
 ];
 
 export function getQuizOutcome(yesCount) {
-  if (yesCount >= 4) {
-    return {
-      match: '98% Match',
-      badge: 'Deep Reset Recommended',
-      headline: 'Your nervous system has earned this exhale.',
-      summary:
-        'You have carried 2026 on autopilot for long enough. VIRAAM on Sun, 3rd Jan was created for this exact moment: 2.5 quiet hours where nothing is asked of you and everything is held for you.',
-      cta: 'Claim my seat & pay ₹2,999',
-    };
-  }
   if (yesCount >= 2) {
     return {
-      match: '89% Match',
-      badge: 'Ideal Year End Reset',
-      headline: 'A clean, grounded step into 2027.',
+      match: 'Strong Match',
+      badge: 'This evening was built for you',
+      headline: 'You do not need another holiday to plan. You need a pause.',
       summary:
-        'Even when life feels manageable, conscious connected breathwork carried by sound clears hidden tension before the new year begins. Join us for one unhurried evening in Nagpur.',
-      cta: 'Lock my seat · ₹2,999',
+        'Your body is already asking to exhale. Spend 2.5 quiet hours in Nagpur with 11 other women, guided breathwork, and zero demands.',
+      cta: 'Yes, this evening is mine · ₹2,999',
+    };
+  }
+  if (yesCount === 1) {
+    return {
+      match: 'Worth Checking In',
+      badge: 'A quiet reset before 2027',
+      headline: 'Even one quiet warning sign deserves attention.',
+      summary:
+        'Most women wait until burnout to slow down. Taking one guided evening before 2027 begins keeps your nervous system grounded.',
+      cta: 'Reserve my seat · ₹2,999',
     };
   }
   return {
-    match: 'Circle Ready',
-    badge: 'Mindful Restorative Circle',
-    headline: 'Keep your calm before 2027 speeds up.',
+    match: 'Honest Result',
+    badge: 'You seem well-rested right now',
+    headline: 'Honestly? You are already protecting your peace.',
     summary:
-      'The best time to regulate your nervous system is before burnout arrives. Join Reshmi Verma and an intimate circle of women in Nagpur for sound, breath, and stillness.',
-    cta: 'Reserve my seat · ₹2,999',
+      'You do not need a rescue, and we will never push you into something you do not need. If you would still love a deep 2.5-hour breathwork reset before 2027, 12 seats are open.',
+      cta: 'Book if it calls to you · ₹2,999',
   };
 }
 
-export const PROMPT_OPTIONS = [
-  {
-    id: 'autopilot',
-    label: 'Living on autopilot',
-    response: 'We soften the rush first so your shoulders finally drop before the breath begins.',
-  },
-  {
-    id: 'everyone',
-    label: 'Putting everyone else first',
-    response: 'For 2.5 hours, nothing is asked of you. Every detail in the room holds you.',
-  },
-  {
-    id: 'shallow',
-    label: 'Shallow, hurried breathing',
-    response: 'Guided conscious connected breathwork teaches your nervous system that it is safe to exhale.',
-  },
-];
-
-export const SLOT_ITEMS = [
-  'living on autopilot.',
-  'shallow, rushed breathing.',
-  'quiet emotional overwhelm.',
-  'everyone else’s urgency.',
-  'what 2026 asked of you.',
-];
-
-export const MARQUEE_ITEMS = [
-  'PAUSE · RESET · RECONNECT',
-  'WOMEN ONLY · LIMITED SEATS',
-  'NAGPUR · SUN, 3RD JAN · 5:30 TO 8 PM',
-  'IMMERSIVE BREATHWORK THROUGH SOUND · A FIRST IN CENTRAL INDIA',
-  'LET GO OF 2026 · WELCOME 2027',
-  'FACILITATED BY RESHMI VERMA · ₹2,999 INAUGURAL PASS',
-];
-
 export const RESHMI_CREDENTIALS = [
   '18+ Years in Healthcare',
-  'Functional Nutritionist',
-  "Women's Health Practitioner",
-  'Certified Biohacker',
-  'Breath Resilience Practitioner',
+  'Breathwork Facilitator',
   'Oxygen Advantage Coach',
-  'Trauma Informed Breathwork Facilitator',
-  'Gut Health Coach',
-  'Director, Rainbow Medinova',
-];
-
-export const SAFETY_PILLARS = [
-  {
-    title: 'Strictly women only.',
-    body: 'An intimate, distraction free circle in Nagpur held exclusively for women. Zero performance, zero rush.',
-  },
-  {
-    title: 'No experience needed.',
-    body: 'Every phase is paced gently and guided clearly in the room, whether it is your first breathwork session or your fiftieth.',
-  },
-  {
-    title: 'Thoughtfully held space.',
-    body: 'Every detail in the room is arranged for your comfort, so you can simply arrive as you are and breathe.',
-  },
-  {
-    title: 'Trauma informed care.',
-    body: 'Guided personally by Reshmi Verma with gentler breath adaptations available if you have any medical condition.',
-  },
 ];
 
 export const COUNTRY_CODES = [
@@ -191,32 +133,32 @@ export const COUNTRY_CODES = [
 export const FAQS = [
   {
     id: 'qa1',
-    q: 'Is this event exclusively for women, and is prior training required?',
-    a: 'Yes, VIRAAM is strictly a women only circle with limited seats, and no prior breathwork experience is needed. Every phase is paced gently and explained clearly in the room. Whether this is your very first conscious connected breathwork session or a familiar practice, Reshmi guides you safely throughout.',
+    q: "I've never done this. Will I feel awkward?",
+    a: 'Most first-timers wonder this. Your eyes are covered, and nobody is watching.',
   },
   {
     id: 'qa2',
-    q: 'What should I wear?',
-    a: 'Wear loose, comfortable clothing that lets you breathe and relax easily. Everything required for your comfort during the session is taken care of at the venue.',
+    q: 'Can I come alone?',
+    a: 'Yes. Every seat is booked individually.',
   },
   {
     id: 'qa3',
-    q: 'Should I treat this as medical care or psychotherapy?',
-    a: 'VIRAAM is an educational and restorative wellness experience designed for nervous system regulation and mindful reflection, not clinical therapy or medical diagnosis.',
+    q: "What if I'm late?",
+    a: 'Doors close at 5:30 PM. Latecomers move to the next batch.',
   },
   {
     id: 'qa4',
-    q: 'What if I have a medical condition?',
-    a: 'Please let us know before the session. If any of the following apply to you, your practice will be approached differently with a gentler technique instead of conscious connected breathwork: pregnancy, osteoporosis, a history of seizures or epilepsy, stroke, heart attack, major heart or neurological conditions, uncontrolled high blood pressure, glaucoma, retinal detachment, bipolar disorder, schizophrenia, aneurysm risk, or being under medical care for a serious condition.',
+    q: "What if I can't make it?",
+    a: 'Because only 12 seats are held per evening, confirmed passes are non-refundable. However, if an emergency comes up, you can transfer your seat to another woman at no extra cost by writing to support.reshmiverma@gmail.com at least 24 hours before the session.',
   },
   {
     id: 'qa5',
-    q: 'When will I receive the exact venue and timing?',
-    a: 'The exact Nagpur studio address and arrival instructions are sent directly on WhatsApp and email immediately after Razorpay payment confirmation. Unpaid submissions do not hold a seat.',
+    q: 'What if I have a medical condition?',
+    a: 'Please let us know before the session. If any of the conditions below apply to you, your practice will be approached differently, with a gentler technique instead of conscious connected breathwork. Pregnancy, osteoporosis, a history of seizures or epilepsy, stroke, heart attack, major heart or neurological conditions, uncontrolled high blood pressure, glaucoma, retinal detachment, bipolar disorder, schizophrenia, aneurysm risk, or being under medical care for a serious condition.',
   },
   {
     id: 'qa6',
-    q: 'How many seats are in the circle, and can I book for a friend?',
-    a: 'The circle is intentionally kept intimate with limited seats so Reshmi can hold the room personally. Each guest books 1 seat individually so we can verify every attendee and send venue instructions directly on her WhatsApp and email.',
+    q: 'When will I receive the exact venue and timing?',
+    a: 'The Nagpur studio address and arrival instructions are sent on WhatsApp and email after payment confirmation.',
   },
 ];

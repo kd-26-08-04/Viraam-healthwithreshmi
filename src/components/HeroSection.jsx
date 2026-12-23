@@ -17,23 +17,27 @@ export default function HeroSection({ onReserveClick, onQuizClick }) {
           <div className="hero__eyebrow-row" data-hero-in="">
             <span className="hero__badge">
               <span className="hero__badge-dot" aria-hidden="true" />
-              WOMEN ONLY · LIMITED SEATS
+              CENTRAL INDIA'S FIRST IMMERSIVE BREATHWORK EXPERIENCE
             </span>
-            <span className="hero__meta-pill">BREATHE WITH RESHMI · NAGPUR</span>
+            <span className="hero__meta-pill">12 SEATS ONLY · NAGPUR</span>
           </div>
 
-          <h1 className="hero__title" id="hero-title">
+          <h1
+            className="hero__title"
+            id="hero-title"
+            aria-label="Everyone gets the best of you. When do you?"
+          >
             <span className="note" aria-hidden="true" data-note="">
-              <span className="note__txt mono">pause · reset · reconnect</span>
+              <span className="note__txt mono">women only · 12 seats only</span>
               <svg className="note__arrow draw" viewBox="0 0 70 60">
                 <path d="M64 8 C 44 6, 22 16, 14 46" />
                 <path d="M5 36 L 14 48 L 25 39" />
               </svg>
             </span>
 
-            <span className="ln ln--1">
+            <span className="ln ln--1" aria-hidden="true">
               <span className="ln__in">
-                <span>Quiet</span>
+                <span>Everyone</span>
                 <span className="pill-img" aria-hidden="true">
                   <img
                     src="/images/hero-breathwork.jpg"
@@ -42,15 +46,15 @@ export default function HeroSection({ onReserveClick, onQuizClick }) {
                     height="1152"
                   />
                 </span>
-                <span>the rush.</span>
+                <span>gets</span>
               </span>
             </span>
 
-            <span className="ln ln--2">
+            <span className="ln ln--2" aria-hidden="true">
               <span className="ln__in">
-                <span>Let go of</span>
+                <span>the best</span>
                 <span className="circ">
-                  <span>2026</span>
+                  <span>of you.</span>
                   <svg
                     className="draw draw--circle"
                     viewBox="0 0 320 120"
@@ -63,10 +67,10 @@ export default function HeroSection({ onReserveClick, onQuizClick }) {
               </span>
             </span>
 
-            <span className="ln ln--3">
+            <span className="ln ln--3" aria-hidden="true">
               <span className="ln__in">
                 <span className="mark">
-                  <span>Welcome 2027.</span>
+                  <span>When do you?</span>
                   <svg
                     className="draw draw--under"
                     viewBox="0 0 400 40"
@@ -84,18 +88,28 @@ export default function HeroSection({ onReserveClick, onQuizClick }) {
           <div className="hero__foot" data-hero-in="">
             <div className="hero__copy-col">
               <p className="hero__sub">
-                An intimate women only breathwork evening in Nagpur. Put down what 2026 asked of
-                you, and step into 2027 grounded.
+                One women-only evening to put it all down before 2027 begins.
               </p>
               <div className="hero__meta-pills">
-                <span className="hero__meta-pill">Nagpur · In Person</span>
-                <span className="hero__meta-pill">Sun, 3rd Jan · 5:30 to 8 PM</span>
-                <span className="hero__meta-pill">Inaugural Pass ₹2,999</span>
+                <span className="hero__meta-pill">Sun, 3 Jan · 5:30–8 PM · Nagpur · 12 seats</span>
               </div>
             </div>
 
             <div className="hero__cta-col">
               <div className="hero__cta-actions">
+                <a
+                  className="btn btn--neon btn--lg btn--quiz-anim"
+                  href="#reserve"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onReserveClick();
+                  }}
+                >
+                  <span>Reserve my seat · ₹2,999</span>
+                  <span className="btn__orb" aria-hidden="true">
+                    →
+                  </span>
+                </a>
                 <a
                   className="btn btn--ink btn--lg btn--quiz-anim"
                   href="#quiz"
@@ -109,22 +123,9 @@ export default function HeroSection({ onReserveClick, onQuizClick }) {
                     →
                   </span>
                 </a>
-                <a
-                  className="btn btn--neon btn--lg btn--quiz-anim"
-                  href="#reserve"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onReserveClick();
-                  }}
-                >
-                  <span>Book seat · ₹2,999</span>
-                  <span className="btn__orb" aria-hidden="true">
-                    →
-                  </span>
-                </a>
               </div>
               <p className="hero__cta-note">
-                5 quick Yes or No questions · 1 seat per booking · Facilitated by Reshmi Verma
+                12 seats only · Facilitated by Reshmi Verma
               </p>
             </div>
           </div>
@@ -134,13 +135,13 @@ export default function HeroSection({ onReserveClick, onQuizClick }) {
           <figure className="hero__media" data-hero-media="">
             <img
               src="/images/story-rest.jpg"
-              alt="Woman resting peacefully during a breathwork session"
+              alt="Woman resting peacefully during a guided breathwork session"
               width="1199"
               height="801"
             />
             <figcaption className="hero__media-tag">
               <div className="hero__media-price">₹2,999</div>
-              <div className="hero__media-sub">NAGPUR · FILLING FAST · WOMEN ONLY CIRCLE</div>
+              <div className="hero__media-sub">NAGPUR · 12 SEATS ONLY · WOMEN ONLY CIRCLE</div>
             </figcaption>
           </figure>
         </div>
