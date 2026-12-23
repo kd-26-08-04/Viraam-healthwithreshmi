@@ -123,12 +123,12 @@ export default function NeonBandAndReserve({ quizResult }) {
             Inaugural pass, per guest (1 seat per booking).
           </p>
           <p className="price__body" data-rise="">
-            Nagpur (In Person) · Sun, 3rd Jan • 5:30 – 8 PM. Theme: Letting Go of 2026 &amp;
+            Nagpur (In Person) · Sun, 3rd Jan · 5:30 to 8 PM. Theme: Letting Go of 2026 &amp;
             Welcoming 2027.
           </p>
           <ul className="price__highlights" data-rise="">
-            <li>Immersive breathwork through sound — a first in Central India</li>
-            <li>Mats, cozy blankets, black silk eye masks &amp; headphones included</li>
+            <li>Immersive breathwork through sound, a first in Central India</li>
+            <li>Guided nervous system reset and facilitated journaling</li>
             <li>Exclusively for women, limited seats, held personally by Reshmi</li>
             <li>Instant Razorpay checkout · Exact studio address shared on WhatsApp</li>
           </ul>
@@ -145,7 +145,7 @@ export default function NeonBandAndReserve({ quizResult }) {
           <p className="reserve-card__kicker mono">WOMEN ONLY · 1 SEAT PER REGISTRATION</p>
           <h3 className="reserve-card__title">Reserve your seat</h3>
           <p className="reserve-card__sub">
-            Enter your details below — they auto-fill on Razorpay. Unpaid submissions do not hold
+            Enter your details below to auto-fill Razorpay checkout. Unpaid submissions do not hold
             a seat.
           </p>
 

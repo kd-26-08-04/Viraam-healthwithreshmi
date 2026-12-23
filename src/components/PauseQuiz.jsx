@@ -51,8 +51,8 @@ export default function PauseQuiz({ onComplete, onProceedToPay }) {
               Take the quiz. See if VIRAAM is for you.
             </h2>
             <p className="quiz-sec__sub">
-              Just 5 simple Yes/No questions — no sign-up required. Find out in seconds how this
-              women-only breathwork evening fits what you need right now.
+              Answer 5 simple Yes or No questions with no sign up required. Find out in seconds if
+              this women only breathwork evening is right for you.
             </p>
             <div className="quiz-sec__stats mono">
               <span>5 QUESTIONS</span>
@@ -128,8 +128,8 @@ export default function PauseQuiz({ onComplete, onProceedToPay }) {
               <p className="quiz-result__summary">{outcome.summary}</p>
 
               <ul className="quiz-result__perks">
-                <li>Nagpur · Sun, 3rd Jan • 5:30 – 8:00 PM (Phone-Free)</li>
-                <li>Mats, cozy blankets, silk eye masks &amp; headphones provided</li>
+                <li>Nagpur · Sun, 3rd Jan · 5:30 to 8:00 PM (Women Only Circle)</li>
+                <li>Guided breathwork, immersive sound &amp; reflection</li>
                 <li>Personal guidance by Reshmi Verma · ₹2,999 Inaugural Pass</li>
               </ul>
 

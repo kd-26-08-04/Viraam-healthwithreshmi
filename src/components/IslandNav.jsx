@@ -78,7 +78,7 @@ export default function IslandNav({ onNavigate }) {
 
       {openPanel === 'circle' && (
         <div className="city-panel" role="menu" aria-label="Circle Experience">
-          <p className="city-panel__title mono">The Sanctuary Experience</p>
+          <p className="city-panel__title mono">The Experience</p>
           <ul className="city-panel__list">
             {CIRCLE_OPTIONS.map((opt) => (
               <li key={opt.id}>
@@ -137,7 +137,7 @@ export default function IslandNav({ onNavigate }) {
             ))}
           </ul>
           <div className="menu__foot mono">
-            <span>Nagpur · Sun, 3rd Jan • 5:30–8 PM</span>
+            <span>Nagpur · Sun, 3rd Jan · 5:30 to 8 PM</span>
             <span>Facilitated by Reshmi Verma</span>
           </div>
         </nav>

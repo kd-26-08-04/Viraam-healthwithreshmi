@@ -62,11 +62,11 @@ export default function FaqAndFooter({ onNavigate }) {
         </div>
 
         <p className="foot__sign mono">
-          VIRAAM (विराम) · BREATHE WITH RESHMI · NAGPUR WOMEN-ONLY CIRCLE
+          VIRAAM (विराम) · BREATHE WITH RESHMI · NAGPUR WOMEN ONLY CIRCLE
         </p>
         <p className="foot__ps">
-          Somewhere between busy and tired, we forgot how to pause. Come remember — Sunday, 3rd
-          January, 5:30–8:00 PM.
+          Somewhere between busy and tired, we forgot how to pause. Come remember on Sunday, 3rd
+          January, 5:30 to 8:00 PM.
         </p>
         <p className="foot__ps foot__ps--contact">
           P.S. Questions? Write to{' '}
@@ -122,7 +122,7 @@ export default function FaqAndFooter({ onNavigate }) {
               onNavigate('#safety');
             }}
           >
-            Sanctuary Care
+            Held With Care
           </a>
           <a
             href="#faq"

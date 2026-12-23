@@ -1,5 +1,5 @@
-const FEEL_LINE_1 = 'When did your nervous system last exhale? You wake up already running — everyone’s needs before your own.';
-const FEEL_LINE_2 = 'Viraam is that pause, returned to you.';
+const FEEL_LINE_1 = 'When did your nervous system last exhale? You wake up already running, putting everyone else’s needs before your own.';
+const FEEL_LINE_2 = 'Viraam brings that pause back to you.';
 
 export default function FeelAndGather() {
   return (
@@ -21,9 +21,10 @@ export default function FeelAndGather() {
           </span>
         </p>
         <p className="feel__sub" data-rise="">
-          Your breath grows shallow, your shoulders forget how to soften, and the pause quietly
-          slips out of your life. Conscious connected breathwork, nervous system regulation, and
-          facilitated journaling — accessible to every woman, no experience needed.
+          Your breath turns shallow, your shoulders forget how to soften, and quiet rest slips out
+          of your routine. Conscious connected breathwork, nervous system regulation, and
+          facilitated journaling are shared gently, accessible to every woman with no prior
+          experience needed.
         </p>
       </section>
 

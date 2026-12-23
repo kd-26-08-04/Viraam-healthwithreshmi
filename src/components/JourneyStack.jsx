@@ -12,7 +12,7 @@ export default function JourneyStack() {
           Your 2.5 hour immersive journey
         </h2>
         <p className="week__desc" data-rise="">
-          Five unhurried phases — conscious connected breathwork, immersive sound, facilitated
+          Five unhurried phases of conscious connected breathwork, immersive sound, facilitated
           journaling, and quiet integration. Some moments stay a surprise.
         </p>
       </div>
@@ -26,8 +26,8 @@ export default function JourneyStack() {
             </p>
             <h3 className="card__day">Leave the noise at the door.</h3>
             <p className="card__body">
-              Step into a phone-free, softly lit women-only space in Nagpur. Settle onto your mat
-              with warm tea before the world slows down.
+              Step into a calm, softly lit women only space in Nagpur. Let the rush of the day
+              settle before we begin.
             </p>
             <div className="try">
               <p className="try__q">Which pattern from 2026 are you ready to lay down?</p>
@@ -59,8 +59,8 @@ export default function JourneyStack() {
             </p>
             <h3 className="card__day">The breath journey.</h3>
             <p className="card__body">
-              Conscious connected breathwork, carried by curated sound through wireless headphones
-              and black silk eye masks — safely cued by Reshmi.
+              Conscious connected breathwork carried by immersive sound, safely paced and guided
+              by Reshmi.
             </p>
             <div className="card__drop">
               <div className="card__clock" aria-hidden="true">
@@ -94,9 +94,9 @@ export default function JourneyStack() {
               <blockquote className="bubble">
                 <p className="bubble__from mono">VIRAAM · NAGPUR CONFIRMATION</p>
                 <p>
-                  Your spot is confirmed for <strong>Sun, 3rd Jan · 5:30–8:00 PM</strong>. Mat,
-                  blanket, eye mask &amp; headphones are ready for you — just bring water and warm
-                  socks.
+                  Your seat is confirmed for <strong>Sun, 3rd Jan, 5:30 to 8:00 PM</strong>. Exact
+                  Nagpur venue details and arrival timing will be shared with you on WhatsApp after
+                  checkout.
                 </p>
                 <span className="bubble__time mono">Sent on WhatsApp after checkout</span>
               </blockquote>
@@ -135,13 +135,13 @@ export default function JourneyStack() {
             </p>
             <h3 className="card__day">The stillness you came for.</h3>
             <p className="card__body">
-              Rest under warm blankets in unhurried silence. Walk back into your evening feeling
-              clear, softened, and deeply grounded.
+              Rest in unhurried silence. Walk back into your evening feeling clear, softened, and
+              deeply grounded.
             </p>
             <figure className="card__media">
               <img
                 src="/images/hero-breathwork.jpg"
-                alt="Two women resting peacefully side by side on mats under cozy blankets with black silk eye masks and glowing headphones"
+                alt="Women resting peacefully side by side during a guided breathwork session"
                 width="864"
                 height="1152"
                 loading="lazy"

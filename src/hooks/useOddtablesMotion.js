@@ -134,13 +134,13 @@ export function useOddtablesMotion(rootRef, lenisRef) {
       if (feelWords.length) {
         gsap.to(feelWords, {
           opacity: 1,
-          stagger: 0.08,
+          stagger: 0.06,
           ease: 'none',
           scrollTrigger: {
             trigger: '[data-feel]',
-            start: 'top 78%',
-            end: 'bottom 52%',
-            scrub: 0.8,
+            start: 'top 86%',
+            end: 'center 58%',
+            scrub: 0.7,
           },
         });
       }

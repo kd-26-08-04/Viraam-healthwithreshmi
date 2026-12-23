@@ -56,11 +56,11 @@ export default function SlotAndFacilitator() {
             </h2>
             <p className="facilitator__bio" data-rise="">
               A breathwork facilitator, Breath Resilience practitioner and Oxygen Advantage coach,
-              Reshmi brings 18+ years in healthcare — and her work as a functional nutritionist and
-              gut health coach — into every session. Through those years, she’s seen what living
-              on autopilot does to the body: rushing, reacting, holding the breath without
-              noticing. To her, a pause isn’t a luxury. It’s where the body resets, the mind clears
-              and you come back to yourself.
+              Reshmi brings 18+ years in healthcare, along with her work as a functional
+              nutritionist and gut health coach, into every session. Through those years, she has
+              seen what living on autopilot does to the body: rushing, reacting, and holding the
+              breath without noticing. To her, a pause is not a luxury. It is where the body
+              resets, the mind clears, and you come back to yourself.
             </p>
             <div className="facilitator__creds" data-rise="">
               {RESHMI_CREDENTIALS.map((cred, idx) => (
@@ -76,7 +76,7 @@ export default function SlotAndFacilitator() {
         </div>
       </section>
 
-      <section className="rooms" id="photos" aria-label="Inside the Viraam sanctuary">
+      <section className="rooms" id="photos" aria-label="Inside the Viraam circle">
         <div className="fan" data-fan="">
           <figure className="polaroid" data-polaroid="">
             <img
@@ -86,22 +86,22 @@ export default function SlotAndFacilitator() {
               height="1152"
               loading="lazy"
             />
-            <figcaption>HEADPHONES ON · WORLD OFF</figcaption>
+            <figcaption>BREATHE · SLOW DOWN</figcaption>
           </figure>
           <figure className="polaroid" data-polaroid="">
             <img
               src="/images/experience-room.jpg"
-              alt="Women-only sanctuary with hands on belly breathing deeply"
+              alt="Women only circle breathing deeply together"
               width="832"
               height="1248"
               loading="lazy"
             />
-            <figcaption>NAGPUR WOMEN-ONLY CIRCLE</figcaption>
+            <figcaption>NAGPUR WOMEN ONLY CIRCLE</figcaption>
           </figure>
           <figure className="polaroid" data-polaroid="">
             <img
               src="/images/story-rest.jpg"
-              alt="Peaceful rest under warm blankets after breathwork"
+              alt="Peaceful rest after guided breathwork"
               width="1199"
               height="801"
               loading="lazy"

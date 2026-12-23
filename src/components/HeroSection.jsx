@@ -84,12 +84,12 @@ export default function HeroSection({ onReserveClick, onQuizClick }) {
           <div className="hero__foot" data-hero-in="">
             <div className="hero__copy-col">
               <p className="hero__sub">
-                An intimate, women-only breathwork evening in Nagpur. Put down what 2026 asked of
-                you, and walk into 2027 grounded.
+                An intimate women only breathwork evening in Nagpur. Put down what 2026 asked of
+                you, and step into 2027 grounded.
               </p>
               <div className="hero__meta-pills">
                 <span className="hero__meta-pill">Nagpur · In Person</span>
-                <span className="hero__meta-pill">Sun, 3rd Jan • 5:30 – 8 PM</span>
+                <span className="hero__meta-pill">Sun, 3rd Jan · 5:30 to 8 PM</span>
                 <span className="hero__meta-pill">Inaugural Pass ₹2,999</span>
               </div>
             </div>
@@ -124,7 +124,7 @@ export default function HeroSection({ onReserveClick, onQuizClick }) {
                 </a>
               </div>
               <p className="hero__cta-note">
-                5 quick Yes/No questions · 1 seat per booking · Facilitated by Reshmi Verma
+                5 quick Yes or No questions · 1 seat per booking · Facilitated by Reshmi Verma
               </p>
             </div>
           </div>
@@ -134,13 +134,13 @@ export default function HeroSection({ onReserveClick, onQuizClick }) {
           <figure className="hero__media" data-hero-media="">
             <img
               src="/images/story-rest.jpg"
-              alt="Woman resting peacefully on a breathwork mat under a cozy blanket wearing a black silk eye mask and glowing headphones"
+              alt="Woman resting peacefully during a breathwork session"
               width="1199"
               height="801"
             />
             <figcaption className="hero__media-tag">
               <div className="hero__media-price">₹2,999</div>
-              <div className="hero__media-sub">NAGPUR · FILLING FAST · PHONE-FREE SANCTUARY</div>
+              <div className="hero__media-sub">NAGPUR · FILLING FAST · WOMEN ONLY CIRCLE</div>
             </figcaption>
           </figure>
         </div>
