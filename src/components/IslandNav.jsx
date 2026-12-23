@@ -143,17 +143,26 @@ export default function IslandNav({ onNavigate }) {
         </nav>
       )}
 
-      <aside className="qbar" aria-label="Take the quiz" data-qbar="">
-        <a
-          className="qbar__cta"
-          href="#quiz"
-          onClick={(e) => handleLinkClick(e, '#quiz')}
-        >
-          <span>Take the quiz</span>
-          <span className="qbar__orb" aria-hidden="true">
-            →
-          </span>
-        </a>
+      <aside className="qbar" aria-label="Take the quiz or book seat" data-qbar="">
+        <div className="qbar__dock">
+          <a
+            className="qbar__quiz"
+            href="#quiz"
+            onClick={(e) => handleLinkClick(e, '#quiz')}
+          >
+            <span>Take the quiz</span>
+          </a>
+          <a
+            className="qbar__cta"
+            href="#reserve"
+            onClick={(e) => handleLinkClick(e, '#reserve')}
+          >
+            <span>Book seat · ₹2,999</span>
+            <span className="qbar__orb" aria-hidden="true">
+              →
+            </span>
+          </a>
+        </div>
       </aside>
     </>
   );

@@ -110,18 +110,21 @@ export default function HeroSection({ onReserveClick, onQuizClick }) {
                   </span>
                 </a>
                 <a
-                  className="hero__quiz-link mono"
+                  className="btn btn--neon btn--lg btn--quiz-anim"
                   href="#reserve"
                   onClick={(e) => {
                     e.preventDefault();
                     onReserveClick();
                   }}
                 >
-                  Reserve seat →
+                  <span>Book seat · ₹2,999</span>
+                  <span className="btn__orb" aria-hidden="true">
+                    →
+                  </span>
                 </a>
               </div>
               <p className="hero__cta-note">
-                5 quick Yes/No questions · Facilitated by Reshmi Verma
+                5 quick Yes/No questions · 1 seat per booking · Facilitated by Reshmi Verma
               </p>
             </div>
           </div>

@@ -58,12 +58,12 @@ export default function App() {
           onQuizClick={() => handleNavigate('#quiz')}
         />
         <FeelAndGather />
-        <JourneyStack />
-        <SlotAndFacilitator />
         <PauseQuiz
           onComplete={setQuizResult}
           onProceedToPay={() => handleNavigate('#reserve')}
         />
+        <JourneyStack />
+        <SlotAndFacilitator />
         <NeonBandAndReserve quizResult={quizResult} />
         <FaqAndFooter onNavigate={handleNavigate} />
       </main>

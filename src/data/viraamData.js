@@ -24,9 +24,9 @@ export const EDITION_OPTIONS = [
 export const NAV_LINKS = [
   { label: 'The Invitation', href: '#story' },
   { label: 'Breathe 4–6', href: '#gather' },
+  { label: 'Take the Quiz', href: '#quiz' },
   { label: 'Inside the Room', href: '#week' },
   { label: 'Your Facilitator', href: '#facilitator' },
-  { label: 'Take the Quiz', href: '#quiz' },
   { label: 'Sanctuary Care', href: '#safety' },
   { label: 'Reserve Your Seat', href: '#reserve' },
   { label: 'Essential Details', href: '#faq' },

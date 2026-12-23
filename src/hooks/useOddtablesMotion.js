@@ -101,15 +101,14 @@ export function useOddtablesMotion(rootRef, lenisRef) {
           .to(heroImg, { scale: 1, ease: 'none' }, 0);
       }
 
-      // 3. Sticky Bottom CTA Pill (qbar)
+      // 3. Sticky Bottom Dual Pill Bar (qbar)
       const qbar = root.querySelector('[data-qbar]');
-      const quizSection = root.querySelector('#quiz');
+      const reserveSection = root.querySelector('#reserve');
       if (qbar && heroStage) {
-        gsap.set(qbar, { xPercent: -50, y: 110, opacity: 0 });
+        gsap.set(qbar, { y: 110, opacity: 0 });
         const toggleQbar = (show) => {
           qbar.classList.toggle('is-visible', show);
           gsap.to(qbar, {
-            xPercent: -50,
             y: show ? 0 : 110,
             opacity: show ? 1 : 0,
             duration: 0.4,
@@ -121,8 +120,8 @@ export function useOddtablesMotion(rootRef, lenisRef) {
         ScrollTrigger.create({
           trigger: heroStage,
           start: 'bottom 85%',
-          endTrigger: quizSection || 'footer',
-          end: 'top 70%',
+          endTrigger: reserveSection || 'footer',
+          end: 'top 75%',
           onEnter: () => toggleQbar(true),
           onLeave: () => toggleQbar(false),
           onEnterBack: () => toggleQbar(true),
