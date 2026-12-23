@@ -68,6 +68,10 @@ export default function FaqAndFooter({ onNavigate }) {
           Somewhere between busy and tired, we forgot how to pause. Come remember — Sunday, 3rd
           January, 5:30–8:00 PM.
         </p>
+        <p className="foot__ps foot__ps--contact">
+          P.S. Questions? Write to{' '}
+          <a href="mailto:support.reshmiverma@gmail.com">support.reshmiverma@gmail.com</a>.
+        </p>
 
         <a
           className="btn btn--neon btn--lg"
