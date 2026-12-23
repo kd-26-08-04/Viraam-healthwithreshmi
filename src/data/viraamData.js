@@ -17,7 +17,7 @@ export const CIRCLE_OPTIONS = [
 
 export const EDITION_OPTIONS = [
   { id: 'nagpur', label: 'Nagpur · Jan 3', meta: '5:30–8 PM · In Person' },
-  { id: 'seats', label: '12 Seats Only', meta: 'Intimate Circle · ₹2,999' },
+  { id: 'slots', label: '12 Seats Only', meta: 'Intimate Circle · ₹2,999' },
 ];
 
 export const NAV_LINKS = [
@@ -99,14 +99,18 @@ export function getQuizOutcome(yesCount) {
     headline: 'Honestly? You are already protecting your peace.',
     summary:
       'You do not need a rescue, and we will never push you into something you do not need. If you would still love a deep 2.5-hour breathwork reset before 2027, 12 seats are open.',
-      cta: 'Book if it calls to you · ₹2,999',
+    cta: 'Book if it calls to you · ₹2,999',
   };
 }
 
 export const RESHMI_CREDENTIALS = [
-  '18+ Years in Healthcare',
+  'Functional Nutritionist',
+  "Women's Health Practitioner",
+  'Certified Biohacker',
+  'Breath Resilience Practitioner',
+  'Trauma Informed Breathwork Facilitator',
   'Breathwork Facilitator',
-  'Oxygen Advantage Coach',
+  'Director, Rainbow Medinova',
 ];
 
 export const COUNTRY_CODES = [
@@ -148,8 +152,8 @@ export const FAQS = [
   },
   {
     id: 'qa4',
-    q: "What if I can't make it?",
-    a: 'Because only 12 seats are held per evening, confirmed passes are non-refundable. However, if an emergency comes up, you can transfer your seat to another woman at no extra cost by writing to support.reshmiverma@gmail.com at least 24 hours before the session.',
+    q: "What if I've paid, but can't make it?",
+    a: "There are only 12 seats, and once you book, yours is closed to every other woman who wanted it. So bookings can't be cancelled, refunded or moved to another date. If something comes up, you can gift your seat to a woman you love. Just send us her name by 2 January.",
   },
   {
     id: 'qa5',
