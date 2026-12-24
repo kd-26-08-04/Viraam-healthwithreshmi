@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VIRAAM™ · Promotional Distribution Poster</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Noto+Serif+Devanagari:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #FCF6F9;
+        --blush: #FFD6EA;
+        --ink: #171015;
+        --ink-soft: #4F3E48;
+        --neon: #FF1486;
+        --neon-deep: #DB0A6F;
+        --serif: 'Newsreader', 'Noto Serif Devanagari', Georgia, serif;
+        --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        --mono: 'DM Mono', ui-monospace, monospace;
+        --devanagari: 'Noto Serif Devanagari', serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #EFE7EC;
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .poster {
+        position: relative;
+        width: 1080px;
+        height: 1528px;
+        background:
+          radial-gradient(900px 560px at 50% 0%, rgba(255, 20, 134, 0.14), transparent 70%),
+          radial-gradient(760px 560px at 50% 62%, rgba(255, 214, 234, 0.65), transparent 72%),
+          linear-gradient(180deg, #FFFBFD 0%, #FCF3F8 58%, #FFEBF4 100%);
+        color: var(--ink);
+        font-family: var(--sans);
+        padding: 52px 58px 50px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        overflow: hidden;
+      }
+
+      .poster::before {
+        content: '';
+        position: absolute;
+        inset: 20px;
+        border: 1.5px solid rgba(255, 20, 134, 0.28);
+        border-radius: 28px;
+        pointer-events: none;
+      }
+
+      .poster__top {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .top-mark {
+        display: inline-flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 14px;
+      }
+
+      .top-rule {
+        width: 72px;
+        height: 1.5px;
+        background: linear-gradient(90deg, transparent, rgba(255, 20, 134, 0.65));
+      }
+
+      .top-rule--r {
+        background: linear-gradient(90deg, rgba(255, 20, 134, 0.65), transparent);
+      }
+
+      .pause-orb {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: var(--blush);
+        border: 2px solid var(--neon);
+        display: grid;
+        place-items: center;
+        box-shadow: 0 10px 28px rgba(255, 20, 134, 0.24);
+      }
+
+      .edition {
+        font-family: var(--mono);
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 0.22em;
+        color: var(--neon-deep);
+        text-transform: uppercase;
+        margin-bottom: 16px;
+      }
+
+      .hook {
+        margin: 0;
+        font-family: var(--serif);
+        font-size: 64px;
+        font-weight: 400;
+        line-height: 1.02;
+        letter-spacing: -0.025em;
+        color: var(--ink);
+      }
+
+      .hook em {
+        font-style: italic;
+        color: var(--neon-deep);
+        position: relative;
+      }
+
+      .sub-hook {
+        margin: 14px 0 0;
+        font-family: var(--sans);
+        font-size: 19px;
+        font-weight: 500;
+        color: var(--ink-soft);
+      }
+
+      /* Hero Photo + Monumental VIRAAM Title */
+      .visual-card {
+        position: relative;
+        z-index: 2;
+        margin: 22px 0 0;
+        border-radius: 36px;
+        overflow: hidden;
+        height: 584px;
+        border: 2px solid rgba(255, 20, 134, 0.36);
+        box-shadow: 0 28px 68px rgba(23, 16, 21, 0.16), 0 0 0 6px rgba(255, 214, 234, 0.45);
+        background: #140B11;
+      }
+
+      .visual-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 40%;
+        filter: contrast(1.06) saturate(1.08);
+      }
+
+      .visual-card__overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(23, 10, 18, 0.12) 0%,
+          rgba(23, 10, 18, 0.35) 52%,
+          rgba(20, 8, 16, 0.92) 100%
+        );
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: center;
+        text-align: center;
+        padding: 36px 40px 34px;
+      }
+
+      .visual-pill {
+        position: absolute;
+        top: 22px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 9px 18px;
+        border-radius: 999px;
+        background: rgba(255, 250, 253, 0.94);
+        border: 1.5px solid var(--neon);
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        color: var(--ink);
+        white-space: nowrap;
+        box-shadow: 0 10px 26px rgba(23, 16, 21, 0.24);
+      }
+
+      .visual-pill i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--neon);
+      }
+
+      .brand-hindi {
+        font-family: var(--devanagari);
+        font-size: 28px;
+        color: #FFB2D8;
+        margin-bottom: 2px;
+      }
+
+      .brand-title {
+        margin: 0;
+        font-family: var(--serif);
+        font-size: 108px;
+        font-weight: 400;
+        letter-spacing: 0.1em;
+        line-height: 0.95;
+        color: #FFFFFF;
+        text-shadow: 0 8px 34px rgba(255, 20, 134, 0.45);
+      }
+
+      .brand-title sup {
+        font-size: 0.26em;
+        color: #FF7BC0;
+        vertical-align: super;
+        letter-spacing: 0;
+        margin-left: 2px;
+      }
+
+      .brand-sub {
+        margin: 10px 0 6px;
+        font-family: var(--serif);
+        font-style: italic;
+        font-size: 28px;
+        color: #FFE4F1;
+      }
+
+      .brand-pillars {
+        margin: 4px 0 0;
+        font-family: var(--mono);
+        font-size: 14px;
+        letter-spacing: 0.22em;
+        color: #FF6EB8;
+      }
+
+      /* 3-Step Strip */
+      .steps-row {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-top: 22px;
+      }
+
+      .step-box {
+        background: rgba(255, 255, 255, 0.88);
+        border: 1px solid rgba(255, 20, 134, 0.24);
+        border-radius: 20px;
+        padding: 15px 18px;
+        text-align: center;
+      }
+
+      .step-box strong {
+        display: block;
+        font-family: var(--serif);
+        font-size: 26px;
+        font-weight: 500;
+        color: var(--ink);
+        margin-bottom: 2px;
+      }
+
+      .step-box span {
+        font-size: 13.5px;
+        color: var(--ink-soft);
+      }
+
+      /* Highlighted Event Info Strip */
+      .event-bar {
+        position: relative;
+        z-index: 2;
+        margin-top: 18px;
+        padding: 16px 12px;
+        border-radius: 24px;
+        background: linear-gradient(135deg, #FFE8F3 0%, #FFD2E8 100%);
+        border: 2px solid var(--neon);
+        box-shadow: 0 14px 34px rgba(255, 20, 134, 0.16);
+        display: grid;
+        grid-template-columns: 1.05fr 1fr 1.15fr 0.8fr;
+        align-items: center;
+      }
+
+      .event-cell {
+        padding: 2px 16px;
+        text-align: center;
+        border-right: 1.5px solid rgba(255, 20, 134, 0.28);
+      }
+
+      .event-cell:last-child {
+        border-right: none;
+      }
+
+      .event-cell__label {
+        display: block;
+        font-family: var(--mono);
+        font-size: 10.5px;
+        font-weight: 500;
+        letter-spacing: 0.16em;
+        color: var(--neon-deep);
+        margin-bottom: 4px;
+      }
+
+      .event-cell__val {
+        display: block;
+        font-family: var(--sans);
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        color: var(--ink);
+        white-space: nowrap;
+      }
+
+      .event-cell__val--price {
+        font-family: var(--serif);
+        font-size: 30px;
+        font-weight: 600;
+        line-height: 1;
+        color: var(--neon-deep);
+      }
+
+      /* Bottom QR Conversion Dock */
+      .qr-dock {
+        position: relative;
+        z-index: 2;
+        margin-top: 20px;
+        border-radius: 30px;
+        background: linear-gradient(135deg, #1A1016 0%, #291321 100%);
+        color: #FFFFFF;
+        padding: 26px 32px;
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        gap: 32px;
+        align-items: center;
+        border: 2px solid var(--neon);
+        box-shadow: 0 22px 54px rgba(255, 20, 134, 0.28);
+      }
+
+      .qr-frame {
+        background: #FFFFFF;
+        border-radius: 20px;
+        padding: 14px 14px 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+      }
+
+      .qr-frame svg {
+        width: 164px;
+        height: 164px;
+        display: block;
+      }
+
+      .qr-frame__cap {
+        font-family: var(--mono);
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        color: var(--neon-deep);
+      }
+
+      .qr-copy {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .qr-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 16px;
+        border-radius: 999px;
+        background: var(--neon);
+        color: #FFFFFF;
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+      }
+
+      .qr-title {
+        margin: 2px 0 0;
+        font-family: var(--serif);
+        font-size: 46px;
+        font-weight: 400;
+        line-height: 1.04;
+        color: #FFFFFF;
+      }
+
+      .qr-sub {
+        margin: 0;
+        font-size: 16px;
+        color: #F3D9E7;
+      }
+
+      .qr-contact {
+        margin-top: 4px;
+        padding-top: 12px;
+        width: 100%;
+        border-top: 1px solid rgba(255, 255, 255, 0.16);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+        font-family: var(--mono);
+        font-size: 13px;
+        color: #FFD6EA;
+      }
+
+      .qr-contact strong {
+        color: #FFFFFF;
+        font-weight: 500;
+      }
+
+      @media print {
+        html,
+        body {
+          background: none;
+        }
+        .poster {
+          box-shadow: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <article class="poster">
+      <header class="poster__top">
+        <div class="top-mark">
+          <span class="top-rule" aria-hidden="true"></span>
+          <span class="pause-orb" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 12 12" fill="none">
+              <line x1="4" y1="2" x2="4" y2="10" stroke="#171015" stroke-width="1.7" stroke-linecap="round" />
+              <line x1="8" y1="2" x2="8" y2="10" stroke="#FF1486" stroke-width="1.7" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="top-rule top-rule--r" aria-hidden="true"></span>
+        </div>
+
+        <div class="edition">INAUGURAL EDITION · CENTRAL INDIA'S FIRST IMMERSIVE BREATHWORK</div>
+        <h1 class="hook">Flip from Stress <em>to Stillness.</em></h1>
+        <p class="sub-hook">
+          Everyone gets the best of you. When do you? One women-only evening before 2027 begins.
+        </p>
+      </header>
+
+      <div class="visual-card">
+        <img
+          src="./public/images/story-rest.jpg"
+          alt="Woman resting peacefully during VIRAAM immersive breathwork session"
+        />
+        <div class="visual-card__overlay">
+          <div class="visual-pill"><i aria-hidden="true"></i> BREATHE WITH RESHMI VERMA · NAGPUR</div>
+          <div class="brand-hindi">विराम</div>
+          <h2 class="brand-title">VIRAAM<sup>™</sup></h2>
+          <p class="brand-sub">An Immersive Breathwork &amp; Sound Journey</p>
+          <p class="brand-pillars">PAUSE · RESET · RECONNECT</p>
+        </div>
+      </div>
+
+      <section class="steps-row" aria-label="Three phases">
+        <div class="step-box">
+          <strong>01. Arrive.</strong>
+          <span>Phone away. Nobody needs you here.</span>
+        </div>
+        <div class="step-box">
+          <strong>02. Breathe.</strong>
+          <span>Headphones on, eyes covered, guided throughout.</span>
+        </div>
+        <div class="step-box">
+          <strong>03. Rest.</strong>
+          <span>Nothing to do. Nowhere to be.</span>
+        </div>
+      </section>
+
+      <div class="event-bar" aria-label="Event date, time, location and pass price">
+        <div class="event-cell">
+          <span class="event-cell__label">DATE</span>
+          <strong class="event-cell__val">Sun, 3 Jan 2027</strong>
+        </div>
+        <div class="event-cell">
+          <span class="event-cell__label">TIME</span>
+          <strong class="event-cell__val">5:30 – 8:00 PM</strong>
+        </div>
+        <div class="event-cell">
+          <span class="event-cell__label">LOCATION</span>
+          <strong class="event-cell__val">Nagpur · In Person</strong>
+        </div>
+        <div class="event-cell">
+          <span class="event-cell__label">PASS</span>
+          <strong class="event-cell__val event-cell__val--price">₹2,999</strong>
+        </div>
+      </div>
+
+      <footer class="qr-dock">
+        <div class="qr-frame">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" shape-rendering="crispEdges" role="img" aria-label="Razorpay QR code for VIRAAM seat reservation">
+            <path fill="#FFFFFF" d="M0 0h37v37H0z"/>
+            <path stroke="#171015" d="M2 2.5h7m1 0h1m2 0h1m2 0h2m3 0h2m1 0h1m1 0h1m1 0h7M2 3.5h1m5 0h1m2 0h1m2 0h5m1 0h1m2 0h2m1 0h1m1 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h5m2 0h4m1 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m5 0h2m2 0h2m1 0h3m1 0h2m1 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m1 0h1m7 0h3m2 0h2m3 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m2 0h3m1 0h2m3 0h1m4 0h2m1 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M10 9.5h1m4 0h2m3 0h3m1 0h2M7 10.5h2m3 0h2m2 0h1m2 0h1m2 0h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1M4 11.5h1m1 0h2m2 0h2m4 0h5m1 0h1m1 0h2m1 0h1m1 0h2m1 0h2M2 12.5h1m1 0h2m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h2m3 0h3m2 0h2M3 13.5h2m4 0h3m8 0h1m3 0h1m1 0h1m1 0h2m2 0h1m1 0h1M2 14.5h3m3 0h1m1 0h2m1 0h1m1 0h2m1 0h1m1 0h7m1 0h1m1 0h2m1 0h2M2 15.5h5m2 0h1m1 0h2m1 0h1m2 0h3m3 0h4m1 0h1m3 0h1m1 0h1M2 16.5h3m3 0h1m1 0h1m1 0h2m3 0h2m1 0h3m1 0h1m3 0h1m2 0h3M2 17.5h6m1 0h3m2 0h1m1 0h5m4 0h1m1 0h2m1 0h1m1 0h3M2 18.5h1m1 0h1m3 0h2m3 0h1m1 0h1m1 0h2m1 0h2m3 0h1m1 0h1m1 0h4m1 0h1M2 19.5h1m1 0h3m4 0h4m1 0h2m3 0h2m2 0h5M5 20.5h1m1 0h2m1 0h1m2 0h2m2 0h1m1 0h1m1 0h2m1 0h2m3 0h1m1 0h2M3 21.5h1m2 0h1m2 0h4m1 0h1m1 0h6m3 0h2m1 0h2m1 0h2m1 0h1M3 22.5h2m3 0h1m2 0h2m2 0h3m6 0h1m2 0h5m1 0h2M2 23.5h1m4 0h1m1 0h2m1 0h3m1 0h5m2 0h1m2 0h1m1 0h1m1 0h1m2 0h1M2 24.5h1m1 0h5m3 0h1m1 0h3m1 0h1m3 0h3m4 0h1m3 0h1M2 25.5h1m1 0h2m1 0h1m1 0h1m1 0h1m5 0h1m1 0h4m1 0h1m1 0h1m4 0h2m1 0h1M2 26.5h2m1 0h1m2 0h2m2 0h2m2 0h3m2 0h10m2 0h1M10 27.5h1m2 0h2m3 0h1m1 0h2m1 0h1m2 0h1m3 0h2m1 0h2M2 28.5h7m4 0h5m2 0h3m1 0h3m1 0h1m1 0h2m1 0h1M2 29.5h1m5 0h1m1 0h1m2 0h1m1 0h4m2 0h6m3 0h4M2 30.5h1m1 0h3m1 0h1m2 0h6m6 0h2m1 0h9M2 31.5h1m1 0h3m1 0h1m2 0h1m2 0h1m4 0h1m2 0h2m3 0h1m1 0h3m1 0h1M2 32.5h1m1 0h3m1 0h1m2 0h2m1 0h2m1 0h1m5 0h1m1 0h2m3 0h2m1 0h2M2 33.5h1m5 0h1m2 0h1m3 0h4m2 0h1m6 0h1m2 0h1M2 34.5h7m3 0h1m1 0h1m4 0h5m1 0h3m4 0h2"/>
+          </svg>
+          <span class="qr-frame__cap">SCAN · RAZORPAY</span>
+        </div>
+
+        <div class="qr-copy">
+          <span class="qr-badge">ONLY 12 SEATS · WOMEN ONLY</span>
+          <h3 class="qr-title">Scan to reserve your seat.</h3>
+          <p class="qr-sub">
+            Inaugural Pass ₹2,999 · Instant confirmation &amp; studio venue on WhatsApp.
+          </p>
+          <div class="qr-contact">
+            <span>For details: <strong>+91 91755 33125</strong></span>
+            <span><strong>support.reshmiverma@gmail.com</strong></span>
+          </div>
+        </div>
+      </footer>
+    </article>
+  </body>
+</html>
